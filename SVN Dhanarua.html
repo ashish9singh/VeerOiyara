@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#F8FAFC" />
+  <meta name="description" content="सरस्वती विद्या निकेतन / राजकीयकृत उच्च विद्यालय वीर ओइयारा, धनरुआ, पटना (स्थापना 1942) - बिहार विद्यालय परीक्षा समिति (BSEB) कक्षा 9 से 12, डिजिटल एवं AI स्मार्ट शिक्षा, एनसीसी, परीक्षा परिणाम एवं छात्र पोर्टल।" />
+  <title>सरस्वती विद्या निकेतन, धनरुआ | राजकीयकृत उच्च विद्यालय वीर ओइयारा (स्थापना 1942)</title>
+
+  <!-- Google Fonts: Noto Sans Devanagari & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', '"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            navy: { 800: '#162A4C', 900: '#0B192C', 950: '#050B16' },
+            saffron: { 400: '#FB923C', 500: '#FF6500', 600: '#EA580C' },
+            gold: { 400: '#FACC15', 500: '#EAB308' }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- =========================================================================
+       खंड 1: थीम वेरिएबल्स (लाइट और डार्क मोड), ड्रॉपडाउन और 3D एनिमेशन CSS
+  ========================================================================== -->
+  <style>
+    /* 1A. लाइट थीम (डिफ़ॉल्ट - टॉप बार, हेडर, हीरो, सभी पेज और फुटर पर लागू) */
+    :root, [data-theme="light"] {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-strip: #EFF6FF;
+      --text-strip: #0F172A;
+      --bg-nav: rgba(255, 255, 255, 0.96);
+      --text-nav: #0F172A;
+      --text-nav-sub: #475569;
+      --bg-dropdown: #FFFFFF;
+      --bg-footer: #F1F5F9;
+      --text-footer: #1E293B;
+      --text-footer-muted: #475569;
+      --text-primary: #0B192C;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --border-subtle: #CBD5E1;
+      --border-light: #E2E8F0;
+      --shadow-card: 0 12px 30px -8px rgba(11, 25, 44, 0.10);
+      --shadow-hover: 0 24px 44px -10px rgba(255, 101, 0, 0.22);
+
+      /* धूप वाला विद्यालय परिसर हीरो बैकड्रॉप */
+      --hero-bg: linear-gradient(135deg, #E0F2FE 0%, #F0F9FF 48%, #FEFCE8 100%);
+      --hero-title: #0B192C;
+      --hero-glass: rgba(255, 255, 255, 0.86);
+      --hero-stat: rgba(255, 255, 255, 0.82);
+      --hero-stat-val: #0B192C;
+      --hero-btn-sec: rgba(255, 255, 255, 0.94);
+      --hero-btn-sec-text: #0B192C;
+      --hero-scene-opacity: 0.94;
+    }
+
+    /* 1B. डार्क थीम (संपूर्ण वेबसाइट पर लागू) */
+    [data-theme="dark"] {
+      --bg-page: #050B16;
+      --bg-surface: #0F1C33;
+      --bg-subtle: #152542;
+      --bg-strip: #030711;
+      --text-strip: #E2E8F0;
+      --bg-nav: rgba(11, 25, 44, 0.96);
+      --text-nav: #F8FAFC;
+      --text-nav-sub: #CBD5E1;
+      --bg-dropdown: #0F1C33;
+      --bg-footer: #040914;
+      --text-footer: #F8FAFC;
+      --text-footer-muted: #94A3B8;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-subtle: rgba(255, 255, 255, 0.15);
+      --border-light: rgba(255, 255, 255, 0.10);
+      --shadow-card: 0 14px 34px -10px rgba(0, 0, 0, 0.68);
+      --shadow-hover: 0 26px 50px -12px rgba(255, 101, 0, 0.28);
+
+      /* तारों भरी रात का विद्यालय परिसर हीरो बैकड्रॉप */
+      --hero-bg: linear-gradient(135deg, #040914 0%, #09152B 55%, #112447 100%);
+      --hero-title: #FFFFFF;
+      --hero-glass: rgba(15, 28, 51, 0.80);
+      --hero-stat: rgba(255, 255, 255, 0.08);
+      --hero-stat-val: #FACC15;
+      --hero-btn-sec: rgba(255, 255, 255, 0.10);
+      --hero-btn-sec-text: #FFFFFF;
+      --hero-scene-opacity: 0.80;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* थीम-आधारित यूटिलिटी क्लासेस */
+    .t-strip { background-color: var(--bg-strip); color: var(--text-strip); border-color: var(--border-light); }
+    .t-nav { background-color: var(--bg-nav); color: var(--text-nav); border-color: var(--border-light); }
+    .t-nav-sub { color: var(--text-nav-sub); }
+    .t-surface { background-color: var(--bg-surface); color: var(--text-primary); border-color: var(--border-light); box-shadow: var(--shadow-card); }
+    .t-subtle { background-color: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-light); }
+    .t-dropdown { background-color: var(--bg-dropdown); color: var(--text-primary); border-color: var(--border-subtle); }
+    .t-footer { background-color: var(--bg-footer); color: var(--text-footer); border-color: var(--border-light); }
+    .t-footer-muted { color: var(--text-footer-muted); }
+    .t-text { color: var(--text-primary); }
+    .t-text-sec { color: var(--text-secondary); }
+    .t-text-muted { color: var(--text-muted); }
+    .t-border { border-color: var(--border-light); }
+
+    /* हीरो सेक्शन थीम स्टाइल्स */
+    .hero-surface { background: var(--hero-bg); color: var(--hero-title); transition: background 0.4s ease; }
+    .hero-glass { background: var(--hero-glass); border-color: var(--border-subtle); color: var(--hero-title); }
+    .hero-stat { background: var(--hero-stat); border-color: var(--border-subtle); }
+    .hero-stat-val { color: var(--hero-stat-val); }
+    .hero-btn-sec { background: var(--hero-btn-sec); color: var(--hero-btn-sec-text); border-color: var(--border-subtle); }
+    .school-scene-layer { opacity: var(--hero-scene-opacity); transition: opacity 0.4s ease; }
+    .scene-day-only { display: block; }
+    .scene-night-only { display: none; }
+    [data-theme="dark"] .scene-day-only { display: none; }
+    [data-theme="dark"] .scene-night-only { display: block; }
+    .school-window-pane { fill: #BAE6FD; transition: fill 0.4s ease; }
+    [data-theme="dark"] .school-window-pane { fill: #FDE047; }
+
+    /* =========================================================================
+       खंड 2: कर्सर ले जाने पर स्वतः खुलने और हटने पर बंद होने वाले ड्रॉपडाउन मेनू
+    ========================================================================== */
+    .nav-dropdown-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    /* अदृश्य ब्रिज ताकि कर्सर मेनू से नीचे ले जाते समय ड्रॉपडाउन बंद न हो */
+    .nav-dropdown-wrapper::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 12px;
+    }
+    .nav-dropdown-panel {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 265px;
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-dropdown);
+      box-shadow: 0 22px 44px -12px rgba(11, 25, 44, 0.25);
+      padding: 8px;
+      z-index: 60;
+      /* रिवर्स (बंद) अवस्था */
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(12px) rotateX(-12deg) scale(0.96);
+      transform-origin: top center;
+      transition:
+        opacity 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0.26s ease;
+    }
+    .nav-dropdown-panel.align-right {
+      left: auto;
+      right: 0;
+    }
+    /* होवर या फोकस पर खुली अवस्था */
+    .nav-dropdown-wrapper:hover .nav-dropdown-panel,
+    /* होवर या सक्रिय (.is-open) अवस्था में खुला ड्रॉपडाउन */
+    .nav-dropdown-wrapper:hover .nav-dropdown-panel,
+    .nav-dropdown-wrapper.is-open .nav-dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) rotateX(0deg) scale(1);
+    }
+    .nav-chevron {
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-dropdown-wrapper:hover .nav-chevron,
+    .nav-dropdown-wrapper.is-open .nav-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* =========================================================================
+       खंड 3: शुद्ध CSS विद्यालय प्रतीक चिन्ह (कमल + खुली पुस्तक + प्रज्वलित दीपक)
+    ========================================================================== */
+    .brand-logo-box {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #FF6500 0%, #FACC15 100%);
+      box-shadow: 0 6px 18px rgba(255, 101, 0, 0.30);
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+    .brand-logo-box:hover { transform: scale(1.06) rotate(-2deg); }
+    .brand-logo-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 12.5px;
+      background: radial-gradient(circle at 50% 25%, #1E293B 0%, #050B16 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    /* 3A. शीर्ष पर प्रज्वलित मिट्टी का दीपक */
+    .emblem-diya-group {
+      position: relative;
+      width: 24px;
+      height: 17px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: -1px;
+      z-index: 3;
+    }
+    .diya-flame {
+      width: 7px;
+      height: 10px;
+      background: radial-gradient(circle at 50% 70%, #FFFFFF 15%, #FACC15 55%, #FF6500 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 8px #FACC15, 0 0 14px #FF6500;
+      animation: diyaFlicker 1.6s ease-in-out infinite alternate;
+      transform-origin: bottom center;
+    }
+    .diya-bowl {
+      width: 16px;
+      height: 6px;
+      background: linear-gradient(180deg, #F59E0B 0%, #B45309 100%);
+      border-radius: 2px 2px 10px 10px;
+      border-top: 1px solid #FDE047;
+      margin-top: 1px;
+    }
+    @keyframes diyaFlicker {
+      0% { transform: scale(0.95) rotate(-3deg); opacity: 0.92; }
+      50% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+      100% { transform: scale(0.98) rotate(-1deg); opacity: 0.95; }
+    }
+    /* 3B. मध्य में ज्ञान की खुली पुस्तक */
+    .emblem-book {
+      position: relative;
+      width: 30px;
+      height: 11px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+    .book-page-left, .book-page-right {
+      width: 14px;
+      height: 10px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%);
+      border: 0.8px solid #94A3B8;
+    }
+    .book-page-left {
+      border-radius: 2px 6px 2px 4px;
+      transform: skewY(10deg);
+    }
+    .book-page-right {
+      border-radius: 6px 2px 4px 2px;
+      transform: skewY(-10deg);
+    }
+    .book-spine {
+      position: absolute;
+      bottom: -1px;
+      width: 3px;
+      height: 10px;
+      background: #FACC15;
+      border-radius: 2px;
+    }
+    /* 3C. आधार पर खिलता हुआ कमल पुष्प */
+    .emblem-lotus {
+      position: relative;
+      width: 34px;
+      height: 13px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      margin-top: 1px;
+      z-index: 1;
+    }
+    .lotus-petal-center {
+      width: 9px;
+      height: 12px;
+      background: linear-gradient(180deg, #F472B6 0%, #DB2777 100%);
+      border-radius: 50% 50% 20% 20%;
+      z-index: 3;
+    }
+    .lotus-petal-inner-l, .lotus-petal-inner-r {
+      position: absolute;
+      bottom: 0;
+      width: 9px;
+      height: 10px;
+      background: linear-gradient(180deg, #F9A8D4 0%, #EC4899 100%);
+      border-radius: 50% 50% 20% 20%;
+      z-index: 2;
+    }
+    .lotus-petal-inner-l { transform: translateX(-6px) rotate(-26deg); }
+    .lotus-petal-inner-r { transform: translateX(6px) rotate(26deg); }
+    .lotus-petal-outer-l, .lotus-petal-outer-r {
+      position: absolute;
+      bottom: 0;
+      width: 10px;
+      height: 8px;
+      background: linear-gradient(180deg, #FBCFE8 0%, #DB2777 100%);
+      border-radius: 50% 50% 20% 20%;
+      z-index: 1;
+    }
+    .lotus-petal-outer-l { transform: translateX(-11px) rotate(-50deg); }
+    .lotus-petal-outer-r { transform: translateX(11px) rotate(50deg); }
+    .lotus-base-leaf {
+      position: absolute;
+      bottom: -1px;
+      width: 26px;
+      height: 3px;
+      background: linear-gradient(90deg, #16A34A, #FACC15, #16A34A);
+      border-radius: 999px;
+      z-index: 4;
+    }
+
+    /* =========================================================================
+       खंड 4: सजीव 3D पर्सपेक्टिव, कार्ड टिल्ट, ऑर्बिट रिंग और प्रिंट स्टाइल्स
+    ========================================================================== */
+    .perspective-1000 { perspective: 1100px; }
+    .preserve-3d { transform-style: preserve-3d; }
+    .tilt-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      will-change: transform;
+      transform-style: preserve-3d;
+    }
+    .tilt-card:hover { box-shadow: var(--shadow-hover); }
+    .tilt-inner-pop { transform: translateZ(28px); }
+
+    @keyframes float3D {
+      0%, 100% { transform: translateY(0px) rotateY(-6deg) rotateX(3deg); }
+      50% { transform: translateY(-12px) rotateY(7deg) rotateX(-3deg); }
+    }
+    .animate-float-3d { animation: float3D 5s ease-in-out infinite; }
+
+    @keyframes spinOrbit {
+      0% { transform: rotateX(68deg) rotateZ(0deg); }
+      100% { transform: rotateX(68deg) rotateZ(360deg); }
+    }
+    .orbit-ring { animation: spinOrbit 13s linear infinite; }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .ticker-track {
+      display: inline-block;
+      white-space: nowrap;
+      animation: tickerScroll 30s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+
+    /* मल्टी-पेज SPA 3D ट्रांज़िशन */
+    .page-view { display: none; animation: page3DEnter 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .page-view.active { display: block; }
+    @keyframes page3DEnter {
+      from { opacity: 0; transform: perspective(1000px) translateY(14px) rotateX(-2deg); }
+      to { opacity: 1; transform: perspective(1000px) translateY(0) rotateX(0deg); }
+    }
+
+    /* A4 प्रिंटेबल प्रगति पत्र */
+    .report-card-print {
+      min-width: 650px;
+      max-width: 794px;
+      margin: 0 auto;
+      background: #fffdfa;
+      color: #1e293b;
+    }
+    @media print {
+      @page { size: A4; margin: 0.45in; }
+      body * { visibility: hidden; }
+      #reportCardWrapper, #reportCardWrapper * { visibility: visible; }
+      #reportCardWrapper {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        overflow: visible !important;
+      }
+      #reportCardArea {
+        width: 100% !important;
+        border: 6px double #991b1b !important;
+        padding: 1.5rem !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-saffron-500 selection:text-white">
+
+  <!-- =========================================================================
+       1. शीर्ष विद्यालय कोड पट्टी एवं लाइट/डार्क थीम स्विचर
+  ========================================================================== -->
+  <div class="t-strip border-b text-xs py-1.5 px-3 sm:px-6 transition-colors">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- आधिकारिक BSEB एवं यू-डाइस कोड -->
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-bold">
+        <span class="inline-flex items-center gap-1">
+          <span class="text-saffron-500 font-black">#</span>
+          <span>माध्यमिक (BSEB):</span>
+          <strong class="text-saffron-600">71109</strong>
+        </span>
+        <span class="inline-flex items-center gap-1">
+          <span class="text-saffron-500 font-black">#</span>
+          <span>उच्च माध्यमिक:</span>
+          <strong class="text-saffron-600">17194</strong>
+        </span>
+        <span class="inline-flex items-center gap-1">
+          <span class="text-saffron-500 font-black">#</span>
+          <span>यू-डाइस (UDISE):</span>
+          <strong class="text-saffron-600">10281301505</strong>
+        </span>
+        <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/25 text-[11px] font-bold">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>ऑफ़लाइन PWA एवं लाइव गूगल शीट सिंक तैयार</span>
+        </span>
+      </div>
+
+      <!-- लाइट / डार्क थीम बटन -->
+      <div class="flex items-center gap-2 ml-auto">
+        <button id="themeToggleBtn" onclick="toggleTheme()" class="t-subtle border px-3.5 py-1 rounded-lg text-[11px] font-extrabold hover:border-saffron-500 transition flex items-center gap-1.5 shadow-sm" aria-label="लाइट और डार्क थीम बदलें">
+          <i id="themeIcon" class="ph ph-moon-stars text-sm text-saffron-500"></i>
+          <span id="themeLabel">डार्क मोड</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. लाइव स्क्रॉलिंग सूचना टिकर पट्टी
+  ========================================================================== -->
+  <div class="bg-gradient-to-r from-saffron-500 via-amber-500 to-saffron-500 text-white py-1.5 px-3 sm:px-6 overflow-hidden select-none shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center gap-3">
+      <button onclick="navigateTo('notice')" class="bg-navy-900 text-white text-[11px] font-extrabold tracking-wide px-2.5 py-0.5 rounded-md shrink-0 flex items-center gap-1 shadow">
+        <i class="ph ph-megaphone-simple"></i>
+        <span>सूचना</span>
+      </button>
+      <div class="overflow-hidden flex-1">
+        <div class="ticker-track text-xs sm:text-sm font-bold">
+          <span>★ कक्षा 9वीं एवं 11वीं (सत्र 2026–27) का बोर्ड पंजीकरण प्रारंभ हो चुका है • परीक्षा फल एवं नामांकन संबंधी सभी अद्यतन "सूचना" पृष्ठ पर देखें • सितम्बर 2026 परीक्षा की समय-सारणी हेतु "शैक्षिक → समय-सारणी" पर जाएं।</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       3. स्टिकी नेविगेशन हेडर (कर्सर होवर पर खुलने और हटने पर बंद होने वाले ड्रॉपडाउन)
+  ========================================================================== -->
+  <header class="t-nav sticky top-0 z-50 border-b backdrop-blur-xl transition-colors shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+
+      <!-- विद्यालय का नाम और शुद्ध CSS प्रतीक चिन्ह (कमल + पुस्तक + दीपक) -->
+      <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group min-w-0">
+        <div class="brand-logo-box" aria-hidden="true">
+          <div class="brand-logo-inner">
+            <!-- शीर्ष: प्रज्वलित दीपक -->
+            <div class="emblem-diya-group">
+              <div class="diya-flame"></div>
+              <div class="diya-bowl"></div>
+            </div>
+            <!-- मध्य: खुली पुस्तक -->
+            <div class="emblem-book">
+              <div class="book-page-left"></div>
+              <div class="book-page-right"></div>
+              <div class="book-spine"></div>
+            </div>
+            <!-- आधार: खिलता हुआ कमल -->
+            <div class="emblem-lotus">
+              <div class="lotus-petal-outer-l"></div>
+              <div class="lotus-petal-inner-l"></div>
+              <div class="lotus-petal-center"></div>
+              <div class="lotus-petal-inner-r"></div>
+              <div class="lotus-petal-outer-r"></div>
+              <div class="lotus-base-leaf"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg lg:text-xl font-extrabold tracking-tight leading-tight truncate group-hover:text-saffron-500 transition-colors">
+            सरस्वती विद्या निकेतन, धनरुआ
+          </h1>
+          <p class="t-nav-sub text-[11px] sm:text-xs font-bold truncate">
+            राजकीयकृत उच्च विद्यालय वीर ओइयारा, पटना • स्थापना 1942
+          </p>
+        </div>
+      </a>
+
+      <!-- डेस्कटॉप नेविगेशन मेनू (होवर पर खुलने और दूसरे मेनू पर क्लिक/होवर करते ही पिछला बंद होने वाले ड्रॉपडाउन) -->
+      <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-sm font-extrabold" aria-label="मुख्य नेविगेशन">
+        <!-- 1. मुख्य पृष्ठ -->
+        <button type="button" onclick="closeAllDesktopDropdowns(); navigateTo('home');" class="px-3.5 py-2 rounded-xl hover:bg-saffron-500/10 hover:text-saffron-500 transition flex items-center gap-1.5">
+          <i class="ph ph-house text-base text-saffron-500"></i>
+          <span>मुख्य पृष्ठ</span>
+        </button>
+
+        <!-- 2. सूचना -->
+        <button type="button" onclick="closeAllDesktopDropdowns(); navigateTo('notice');" class="px-3.5 py-2 rounded-xl hover:bg-saffron-500/10 hover:text-saffron-500 transition flex items-center gap-1.5">
+          <i class="ph ph-bell-ringing text-base text-saffron-500"></i>
+          <span>सूचना</span>
+        </button>
+
+        <!-- 3. हमारे बारे में (ड्रॉपडाउन: विद्यालय की विरासत, एनसीसी) -->
+        <div class="nav-dropdown nav-dropdown-wrapper">
+          <button type="button" onclick="toggleDesktopDropdown(this, event)" aria-expanded="false" aria-haspopup="true" class="nav-dropdown-trigger px-3.5 py-2 rounded-xl hover:bg-saffron-500/10 hover:text-saffron-500 transition flex items-center gap-1.5">
+            <i class="ph ph-buildings text-base text-saffron-500"></i>
+            <span>हमारे बारे में</span>
+            <i class="ph ph-caret-down nav-chevron text-xs opacity-75"></i>
+          </button>
+          <div class="nav-dropdown-panel">
+            <button type="button" onclick="closeAllDesktopDropdowns(); navigateTo('legacy');" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-saffron-500/10 hover:text-saffron-500 transition flex items-start gap-2.5">
+              <i class="ph ph-scroll text-lg text-saffron-500 mt-0.5"></i>
+              <div>
+                <div class="font-extrabold text-sm">विद्यालय की विरासत एवं शिक्षक</div>
+                <div class="t-text-muted text-[11px] font-medium">1942 का गौरवशाली इतिहास एवं 24 शिक्षक सूची</div>
+              </div>
+            </button>
+            <button type="button" onclick="closeAllDesktopDropdowns(); navigateTo('ncc');" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-saffron-500/10 hover:text-saffron-500 transition flex items-start gap-2.5">
+              <i class="ph ph-medal-military text-lg text-emerald-500 mt-0.5"></i>
+              <div>
+                <div class="font-extrabold text-sm">एनसीसी (NCC विंग)</div>
+                <div class="t-text-muted text-[11px] font-medium">11 BHR बटालियन • एकता और अनुशासन</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. शैक्षिक (ड्रॉपडाउन: नामांकन, समय-सारणी, परीक्षा परिणाम, वेब पोर्टल, पाठ्यक्रम, शैक्षणिक कैलेंडर) -->
+        <div class="nav-dropdown nav-dropdown-wrapper">
+          <button type="button" onclick="toggleDesktopDropdown(this, event)" aria-expanded="false" aria-haspopup="true" class="nav-dropdown-trigger px-3.5 py-2 rounded-xl hover:bg-saffron-500/10 hover:text-saffron-500 transition flex items-center gap-1.5">
+            <i class="ph ph-graduation-cap text-base text-saffron-500"></i>
+            <span>शैक्षिक</span>
+            <i class="ph ph-caret-down nav-chevron text-xs opacity-75"></i>
+          </button>
+          <div class="nav-dropdown-panel min-w-[265px]">
+            <button type="button" onclick="closeAllDesktopDropdowns(); navigateTo('admission');" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-saffron-500/10 hover:text-saffron-500 transition flex items-center gap-2.5">
+              <i class="ph ph-user-plus text-lg text-indigo-500"></i>
+              <span>नामांकन (Admission)</span>
+            </button>
+            <button type="button" onclick="closeAllDesktopDropdowns(); navigateTo('timetable');" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-saffron-500/10 hover:text-saffron-500 transition flex items-center gap-2.5">
+              <i class="ph ph-clock text-lg text-amber-500"></i>
+              <span>समय-सारणी (Time Table)</span>
+            </button>
+            <button type="button" onclick="closeAllDesktopDropdowns(); navigateTo('result');" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-saffron-500/10 hover:text-saffron-500 transition flex items-center gap-2.5">
+              <i class="ph ph-exam text-lg text-emerald-500"></i>
+              <span>परीक्षा परिणाम (Result)</span>
+            </button>
+            <button type="button" onclick="closeAllDesktopDropdowns(); navigateTo('portal');" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-saffron-500/10 hover:text-saffron-500 transition flex items-center gap-2.5">
+              <i class="ph ph-globe text-lg text-sky-500"></i>
+              <span>वेब पोर्टल (Web Portal)</span>
+            </button>
+            <button type="button" onclick="closeAllDesktopDropdowns(); navigateTo('syllabus');" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-saffron-500/10 hover:text-saffron-500 transition flex items-center gap-2.5">
+              <i class="ph ph-books text-lg text-rose-500"></i>
+              <span>पाठ्यक्रम (Syllabus)</span>
+            </button>
+            <button type="button" onclick="closeAllDesktopDropdowns(); navigateTo('calendar');" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-saffron-500/10 hover:text-saffron-500 transition flex items-center gap-2.5">
+              <i class="ph ph-calendar-dots text-lg text-purple-500"></i>
+              <span>शैक्षणिक कैलेंडर (2026)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. डाउनलोड (ड्रॉपडाउन: प्रपत्र / Forms, APAAR आईडी, Filo ऐप) -->
+        <div class="nav-dropdown nav-dropdown-wrapper">
+          <button type="button" onclick="toggleDesktopDropdown(this, event)" aria-expanded="false" aria-haspopup="true" class="nav-dropdown-trigger px-3.5 py-2 rounded-xl hover:bg-saffron-500/10 hover:text-saffron-500 transition flex items-center gap-1.5">
+            <i class="ph ph-download-simple text-base text-saffron-500"></i>
+            <span>डाउनलोड</span>
+            <i class="ph ph-caret-down nav-chevron text-xs opacity-75"></i>
+          </button>
+          <div class="nav-dropdown-panel align-right min-w-[270px]">
+            <button type="button" onclick="closeAllDesktopDropdowns(); navigateTo('forms');" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-saffron-500/10 hover:text-saffron-500 transition flex items-start gap-2.5">
+              <i class="ph ph-file-pdf text-lg text-rose-500 mt-0.5"></i>
+              <div>
+                <div class="font-extrabold text-sm">प्रपत्र एवं बोनाफाइड (Forms)</div>
+                <div class="t-text-muted text-[11px] font-medium">कक्षा 9–12 PDF प्रपत्र व ऑनलाइन बोनाफाइड</div>
+              </div>
+            </button>
+            <button type="button" onclick="closeAllDesktopDropdowns(); navigateTo('apaar');" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-saffron-500/10 hover:text-saffron-500 transition flex items-start gap-2.5">
+              <i class="ph ph-identification-card text-lg text-sky-500 mt-0.5"></i>
+              <div>
+                <div class="font-extrabold text-sm">APAAR आईडी पोर्टल</div>
+                <div class="t-text-muted text-[11px] font-medium">एक राष्ट्र एक छात्र पहचान पत्र खोज</div>
+              </div>
+            </button>
+            <button type="button" onclick="closeAllDesktopDropdowns(); navigateTo('filo');" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-saffron-500/10 hover:text-saffron-500 transition flex items-start gap-2.5">
+              <i class="ph ph-device-mobile text-lg text-emerald-500 mt-0.5"></i>
+              <div>
+                <div class="font-extrabold text-sm">Filo ऐप (AI अध्ययन सहायता)</div>
+                <div class="t-text-muted text-[11px] font-medium">24x7 लाइव शंका समाधान एवं मार्गदर्शन</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- मोबाइल मेनू बटन -->
+      <button id="mobileMenuBtn" onclick="toggleMobileDrawer()" class="lg:hidden t-subtle border p-2.5 rounded-xl hover:border-saffron-500 transition" aria-label="मोबाइल नेविगेशन खोलें">
+        <i id="mobileMenuIcon" class="ph ph-list text-xl"></i>
+      </button>
+    </div>
+
+    <!-- मोबाइल रिस्पॉन्सिव एक्सक्लूसिव अकॉर्डियन ड्रॉअर -->
+    <div id="mobileDrawer" class="hidden lg:hidden t-surface border-t px-4 py-4 space-y-2 max-h-[82vh] overflow-y-auto">
+      <button type="button" onclick="navigateTo('home'); toggleMobileDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl font-extrabold hover:bg-saffron-500/10 flex items-center gap-2.5">
+        <i class="ph ph-house text-saffron-500 text-lg"></i>
+        <span>मुख्य पृष्ठ</span>
+      </button>
+      <button type="button" onclick="navigateTo('notice'); toggleMobileDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl font-extrabold hover:bg-saffron-500/10 flex items-center gap-2.5">
+        <i class="ph ph-bell-ringing text-saffron-500 text-lg"></i>
+        <span>सूचना</span>
+      </button>
+
+      <!-- मोबाइल अकॉर्डियन: हमारे बारे में -->
+      <div class="border t-border rounded-xl overflow-hidden">
+        <button type="button" onclick="toggleAccordion('mob-about', this)" aria-expanded="false" class="mob-acc-btn w-full px-3.5 py-2.5 font-extrabold flex items-center justify-between hover:bg-saffron-500/5">
+          <span class="flex items-center gap-2.5"><i class="ph ph-buildings text-saffron-500 text-lg"></i> <span>हमारे बारे में</span></span>
+          <i class="ph ph-caret-down mob-acc-arrow transition-transform duration-200"></i>
+        </button>
+        <div id="mob-about" class="mob-acc-panel hidden t-subtle px-3 py-2 space-y-1 border-t t-border">
+          <button type="button" onclick="navigateTo('legacy'); toggleMobileDrawer(false);" class="w-full text-left py-2 px-2 rounded-lg text-sm font-bold hover:text-saffron-500">विद्यालय की विरासत एवं शिक्षक</button>
+          <button type="button" onclick="navigateTo('ncc'); toggleMobileDrawer(false);" class="w-full text-left py-2 px-2 rounded-lg text-sm font-bold hover:text-saffron-500">एनसीसी (11 BHR बटालियन)</button>
+        </div>
+      </div>
+
+      <!-- मोबाइल अकॉर्डियन: शैक्षिक -->
+      <div class="border t-border rounded-xl overflow-hidden">
+        <button type="button" onclick="toggleAccordion('mob-acad', this)" aria-expanded="false" class="mob-acc-btn w-full px-3.5 py-2.5 font-extrabold flex items-center justify-between hover:bg-saffron-500/5">
+          <span class="flex items-center gap-2.5"><i class="ph ph-graduation-cap text-saffron-500 text-lg"></i> <span>शैक्षिक</span></span>
+          <i class="ph ph-caret-down mob-acc-arrow transition-transform duration-200"></i>
+        </button>
+        <div id="mob-acad" class="mob-acc-panel hidden t-subtle px-3 py-2 space-y-1 border-t t-border">
+          <button type="button" onclick="navigateTo('admission'); toggleMobileDrawer(false);" class="w-full text-left py-2 px-2 rounded-lg text-sm font-bold hover:text-saffron-500">नामांकन (Admission)</button>
+          <button type="button" onclick="navigateTo('timetable'); toggleMobileDrawer(false);" class="w-full text-left py-2 px-2 rounded-lg text-sm font-bold hover:text-saffron-500">समय-सारणी (Time Table)</button>
+          <button type="button" onclick="navigateTo('result'); toggleMobileDrawer(false);" class="w-full text-left py-2 px-2 rounded-lg text-sm font-bold hover:text-saffron-500">परीक्षा परिणाम (Result)</button>
+          <button type="button" onclick="navigateTo('portal'); toggleMobileDrawer(false);" class="w-full text-left py-2 px-2 rounded-lg text-sm font-bold hover:text-saffron-500">वेब पोर्टल (Web Portal)</button>
+          <button type="button" onclick="navigateTo('syllabus'); toggleMobileDrawer(false);" class="w-full text-left py-2 px-2 rounded-lg text-sm font-bold hover:text-saffron-500">पाठ्यक्रम (Syllabus)</button>
+          <button type="button" onclick="navigateTo('calendar'); toggleMobileDrawer(false);" class="w-full text-left py-2 px-2 rounded-lg text-sm font-bold hover:text-saffron-500">शैक्षणिक कैलेंडर (2026)</button>
+        </div>
+      </div>
+
+      <!-- मोबाइल अकॉर्डियन: डाउनलोड -->
+      <div class="border t-border rounded-xl overflow-hidden">
+        <button type="button" onclick="toggleAccordion('mob-down', this)" aria-expanded="false" class="mob-acc-btn w-full px-3.5 py-2.5 font-extrabold flex items-center justify-between hover:bg-saffron-500/5">
+          <span class="flex items-center gap-2.5"><i class="ph ph-download-simple text-saffron-500 text-lg"></i> <span>डाउनलोड</span></span>
+          <i class="ph ph-caret-down mob-acc-arrow transition-transform duration-200"></i>
+        </button>
+        <div id="mob-down" class="mob-acc-panel hidden t-subtle px-3 py-2 space-y-1 border-t t-border">
+          <button type="button" onclick="navigateTo('forms'); toggleMobileDrawer(false);" class="w-full text-left py-2 px-2 rounded-lg text-sm font-bold hover:text-saffron-500">प्रपत्र एवं बोनाफाइड (Forms)</button>
+          <button type="button" onclick="navigateTo('apaar'); toggleMobileDrawer(false);" class="w-full text-left py-2 px-2 rounded-lg text-sm font-bold hover:text-saffron-500">APAAR आईडी पोर्टल</button>
+          <button type="button" onclick="navigateTo('filo'); toggleMobileDrawer(false);" class="w-full text-left py-2 px-2 rounded-lg text-sm font-bold hover:text-saffron-500">Filo ऐप</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       4. मल्टी-पेज SPA मुख्य कंटेनर
+  ========================================================================== -->
+  <main id="app-main">
+
+    <!-- ***********************************************************************
+         पृष्ठ 1: मुख्य पृष्ठ (#home)
+    ************************************************************************ -->
+    <div id="view-home" class="page-view active">
+
+      <!-- 3D विद्यालय परिसर एवं छात्र हीरो बैनर -->
+      <section class="hero-surface relative overflow-hidden border-b t-border">
+        <!-- स्तर 1: भारतीय विद्यालय भवन एवं छात्रों का चित्रित SVG दृश्य -->
+        <div class="school-scene-layer absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+          <svg class="w-full h-full object-cover object-bottom" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="groundLight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#DCFCE7" stop-opacity="0.80"/>
+                <stop offset="100%" stop-color="#BBF7D0" stop-opacity="0.96"/>
+              </linearGradient>
+              <linearGradient id="groundDark" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0B192C" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#050B16" stop-opacity="0.98"/>
+              </linearGradient>
+            </defs>
+
+            <!-- दिन का सूर्य एवं बादल (लाइट मोड) -->
+            <g class="scene-day-only">
+              <circle cx="1180" cy="110" r="52" fill="#FDE047" opacity="0.55"/>
+              <circle cx="1180" cy="110" r="34" fill="#FACC15" opacity="0.90"/>
+              <g fill="#FFFFFF" opacity="0.88">
+                <path d="M180 120 Q200 95 230 105 Q255 85 285 105 Q315 105 320 128 L175 128 Z"/>
+                <path d="M840 90 Q860 68 890 78 Q915 60 945 78 Q970 78 975 98 L835 98 Z"/>
+              </g>
+            </g>
+
+            <!-- रात्रि का चंद्रमा एवं तारे (डार्क मोड) -->
+            <g class="scene-night-only">
+              <circle cx="1190" cy="105" r="28" fill="#FEF08A" opacity="0.92"/>
+              <circle cx="1202" cy="98" r="24" fill="#09152B"/>
+              <g fill="#FACC15" opacity="0.80">
+                <circle cx="160" cy="85" r="2.5"/><circle cx="310" cy="130" r="2"/>
+                <circle cx="520" cy="70" r="2.5"/><circle cx="760" cy="110" r="2"/>
+                <circle cx="960" cy="65" r="3"/><circle cx="1320" cy="150" r="2"/>
+              </g>
+            </g>
+
+            <!-- परिसर के हरे वृक्ष -->
+            <g opacity="0.85">
+              <circle cx="115" cy="445" r="46" fill="#22C55E" opacity="0.45"/>
+              <circle cx="160" cy="455" r="38" fill="#16A34A" opacity="0.45"/>
+              <rect x="132" y="475" width="12" height="45" fill="#78350F" opacity="0.55"/>
+              <circle cx="1310" cy="440" r="52" fill="#22C55E" opacity="0.45"/>
+              <circle cx="1260" cy="455" r="40" fill="#16A34A" opacity="0.45"/>
+              <rect x="1295" y="475" width="14" height="45" fill="#78350F" opacity="0.55"/>
+            </g>
+
+            <!-- विद्यालय भवन (स्थापना 1942) -->
+            <g transform="translate(260, 255)" opacity="0.92">
+              <rect x="0" y="95" width="230" height="170" rx="6" class="scene-day-only" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+              <rect x="0" y="95" width="230" height="170" rx="6" class="scene-night-only" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+              <rect x="530" y="95" width="230" height="170" rx="6" class="scene-day-only" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+              <rect x="530" y="95" width="230" height="170" rx="6" class="scene-night-only" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+
+              <polygon points="-10,95 115,52 240,95" fill="#EA580C" opacity="0.88"/>
+              <polygon points="520,95 645,52 770,95" fill="#EA580C" opacity="0.88"/>
+
+              <rect x="220" y="45" width="320" height="220" rx="8" class="scene-day-only" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.5"/>
+              <rect x="220" y="45" width="320" height="220" rx="8" class="scene-night-only" fill="#1E293B" stroke="#475569" stroke-width="2.5"/>
+
+              <polygon points="208,45 380,-12 552,45" fill="#C2410C"/>
+              <rect x="335" y="-42" width="90" height="55" rx="6" fill="#EA580C"/>
+              <polygon points="325,-42 380,-75 435,-42" fill="#9A3412"/>
+              <circle cx="380" cy="-14" r="18" fill="#FFFFFF" stroke="#0B192C" stroke-width="2.5"/>
+              <line x1="380" y1="-14" x2="380" y2="-25" stroke="#0B192C" stroke-width="2" stroke-linecap="round"/>
+              <line x1="380" y1="-14" x2="388" y2="-14" stroke="#EA580C" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- तिरंगा ध्वज -->
+              <line x1="380" y1="-75" x2="380" y2="-122" stroke="#64748B" stroke-width="3"/>
+              <rect x="382" y="-120" width="34" height="7" fill="#FF6500"/>
+              <rect x="382" y="-113" width="34" height="7" fill="#FFFFFF"/>
+              <rect x="382" y="-106" width="34" height="7" fill="#16A34A"/>
+
+              <!-- कक्षा की खिड़कियाँ -->
+              <g class="school-window-pane">
+                <rect x="30" y="120" width="36" height="44" rx="4"/>
+                <rect x="95" y="120" width="36" height="44" rx="4"/>
+                <rect x="160" y="120" width="36" height="44" rx="4"/>
+                <rect x="560" y="120" width="36" height="44" rx="4"/>
+                <rect x="625" y="120" width="36" height="44" rx="4"/>
+                <rect x="690" y="120" width="36" height="44" rx="4"/>
+                <rect x="255" y="75" width="42" height="48" rx="4"/>
+                <rect x="463" y="75" width="42" height="48" rx="4"/>
+              </g>
+
+              <path d="M335 265 L335 185 Q380 155 425 185 L425 265 Z" fill="#0B192C"/>
+              <rect x="325" y="140" width="110" height="22" rx="4" fill="#FF6500"/>
+            </g>
+
+            <!-- परिसर का मैदान एवं विद्यार्थी -->
+            <path d="M0 515 Q720 490 1440 515 L1440 620 L0 620 Z" class="scene-day-only" fill="url(#groundLight)"/>
+            <path d="M0 515 Q720 490 1440 515 L1440 620 L0 620 Z" class="scene-night-only" fill="url(#groundDark)"/>
+            <polygon points="590,515 690,515 790,620 490,620" fill="#CBD5E1" opacity="0.45"/>
+
+            <g transform="translate(360, 465)" opacity="0.92">
+              <g transform="translate(0, 12)">
+                <rect x="-10" y="24" width="12" height="24" rx="5" fill="#FF6500"/>
+                <circle cx="6" cy="10" r="9" fill="#FDBA74"/>
+                <path d="M-2 8 Q6 -2 15 8" fill="#0F172A"/>
+                <rect x="-2" y="21" width="16" height="28" rx="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5"/>
+                <rect x="0" y="47" width="13" height="26" rx="3" fill="#0B192C"/>
+              </g>
+              <g transform="translate(52, 16)">
+                <rect x="-9" y="22" width="11" height="22" rx="5" fill="#EAB308"/>
+                <circle cx="6" cy="10" r="8.5" fill="#FDBA74"/>
+                <circle cx="-2" cy="7" r="4" fill="#0F172A"/>
+                <polygon points="-3,21 15,21 19,52 -7,52" fill="#0284C7"/>
+                <line x1="2" y1="52" x2="2" y2="70" stroke="#FDBA74" stroke-width="4" stroke-linecap="round"/>
+                <line x1="10" y1="52" x2="10" y2="70" stroke="#FDBA74" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(580, 8)">
+                <circle cx="8" cy="10" r="9.5" fill="#FDBA74"/>
+                <path d="M-1 8 Q8 -3 17 8" fill="#0F172A"/>
+                <rect x="-2" y="21" width="20" height="30" rx="5" fill="#0B192C"/>
+                <rect x="12" y="28" width="14" height="10" rx="2" fill="#FF6500"/>
+                <rect x="1" y="50" width="14" height="28" rx="3" fill="#334155"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- स्तर 2: इंटरैक्टिव 3D पार्टिकल एवं तारामंडल कैनवास -->
+        <canvas id="hero-3d-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-70"></canvas>
+
+        <!-- स्तर 3: मुख्य हीरो सामग्री -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+            <!-- बायाँ कॉलम -->
+            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+              <div class="hero-btn-sec inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md text-xs sm:text-sm font-extrabold shadow-sm">
+                <span class="text-saffron-500">★</span>
+                <span>स्थापना 1942 • बिहार बोर्ड (कक्षा 9–12) • डिजिटल एवं AI स्मार्ट शिक्षा</span>
+              </div>
+
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight">
+                सरस्वती विद्या निकेतन, धनरुआ में आपका स्वागत है
+              </h2>
+
+              <p class="t-text-sec text-sm sm:text-base lg:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-semibold">
+                <strong>वीर ओइयारा, धनरुआ (पटना)</strong> में स्थित एवं <strong>1942</strong> में स्थापित यह प्रतिष्ठित विद्यालय पारंपरिक कक्षा शिक्षण के साथ-साथ <strong>डिजिटलीकरण एवं आर्टिफिशियल इंटेलिजेंस (AI)</strong> आधारित स्मार्ट शिक्षा, अनुशासित एनसीसी प्रशिक्षण और बिहार विद्यालय परीक्षा समिति (BSEB) की उत्कृष्ट शिक्षा प्रदान कर रहा है।
+              </p>
+
+              <!-- त्वरित कार्यवाही बटन -->
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                <button onclick="navigateTo('admission')" class="px-5 py-3 rounded-xl bg-gradient-to-r from-saffron-500 to-amber-500 hover:from-saffron-600 hover:to-amber-600 text-white font-extrabold text-sm shadow-lg shadow-saffron-500/25 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                  <i class="ph ph-graduation-cap text-lg"></i>
+                  <span>नामांकन 2026</span>
+                </button>
+                <button onclick="navigateTo('result')" class="hero-btn-sec px-5 py-3 rounded-xl border font-extrabold text-sm backdrop-blur-md hover:-translate-y-0.5 transition-all flex items-center gap-2 shadow-sm">
+                  <i class="ph ph-exam text-lg text-saffron-500"></i>
+                  <span>परीक्षा परिणाम देखें</span>
+                </button>
+                <a href="https://whatsapp.com/channel/0029Vb6pCEc72WU4Pax9CM35" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                  <i class="ph ph-whatsapp-logo text-lg"></i>
+                  <span>व्हाट्सएप चैनल से जुड़ें</span>
+                </a>
+              </div>
+
+              <!-- 4 प्रमुख विद्यालय आँकड़े -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t t-border">
+                <div class="hero-stat border backdrop-blur-sm rounded-2xl p-3">
+                  <div class="hero-stat-val font-black text-xl sm:text-2xl">1942</div>
+                  <div class="t-text-muted text-xs font-bold">स्थापना वर्ष</div>
+                </div>
+                <div class="hero-stat border backdrop-blur-sm rounded-2xl p-3">
+                  <div class="hero-stat-val font-black text-xl sm:text-2xl">1,284+</div>
+                  <div class="t-text-muted text-xs font-bold">विद्यार्थी (कक्षा 9–12)</div>
+                </div>
+                <div class="hero-stat border backdrop-blur-sm rounded-2xl p-3">
+                  <div class="hero-stat-val font-black text-xl sm:text-2xl">24</div>
+                  <div class="t-text-muted text-xs font-bold">समर्पित शिक्षकगण</div>
+                </div>
+                <div class="hero-stat border backdrop-blur-sm rounded-2xl p-3">
+                  <div class="hero-stat-val font-black text-xl sm:text-2xl">BSEB</div>
+                  <div class="t-text-muted text-xs font-bold">स्मार्ट एवं AI कक्षाएं</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- दायाँ कॉलम: सजीव 3D इंटरैक्टिव विद्यालय प्रतीक एवं पोर्टल कार्ड -->
+            <div class="lg:col-span-5 perspective-1000 flex justify-center">
+              <div id="hero-3d-card" class="tilt-card hero-glass relative w-full max-w-md rounded-3xl border backdrop-blur-xl p-6 sm:p-7 shadow-2xl">
+                <div class="relative h-44 sm:h-48 flex items-center justify-center mb-4 preserve-3d">
+                  <div class="orbit-ring absolute w-40 h-40 sm:w-44 sm:h-44 rounded-full border-2 border-dashed border-saffron-500/60"></div>
+                  <div class="orbit-ring absolute w-32 h-32 rounded-full border border-amber-500/60" style="animation-direction: reverse; animation-duration: 9s;"></div>
+
+                  <!-- 3D में तैरता हुआ शुद्ध CSS विद्यालय प्रतीक चिन्ह -->
+                  <div class="animate-float-3d relative z-10 scale-[1.68]">
+                    <div class="brand-logo-box">
+                      <div class="brand-logo-inner">
+                        <div class="emblem-diya-group">
+                          <div class="diya-flame"></div>
+                          <div class="diya-bowl"></div>
+                        </div>
+                        <div class="emblem-book">
+                          <div class="book-page-left"></div>
+                          <div class="book-page-right"></div>
+                          <div class="book-spine"></div>
+                        </div>
+                        <div class="emblem-lotus">
+                          <div class="lotus-petal-outer-l"></div>
+                          <div class="lotus-petal-inner-l"></div>
+                          <div class="lotus-petal-center"></div>
+                          <div class="lotus-petal-inner-r"></div>
+                          <div class="lotus-petal-outer-r"></div>
+                          <div class="lotus-base-leaf"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tilt-inner-pop absolute top-1 left-1 t-surface border px-2.5 py-1 rounded-xl text-[11px] font-extrabold flex items-center gap-1.5 shadow">
+                    <i class="ph ph-medal-military text-saffron-500 text-sm"></i>
+                    <span>11 BHR एनसीसी</span>
+                  </div>
+                  <div class="tilt-inner-pop absolute bottom-1 right-1 t-surface border px-2.5 py-1 rounded-xl text-[11px] font-extrabold flex items-center gap-1.5 shadow">
+                    <i class="ph ph-cpu text-emerald-500 text-sm"></i>
+                    <span>AI एवं डिजिटल शिक्षा</span>
+                  </div>
+                </div>
+
+                <div class="tilt-inner-pop text-center space-y-2">
+                  <h3 class="text-lg sm:text-xl font-black">ज्ञान • अनुशासन • प्रगति</h3>
+                  <p class="t-text-sec text-xs sm:text-sm font-medium">
+                    ऑनलाइन बोनाफाइड प्रमाण पत्र, APAAR आईडी, Filo AI अध्ययन सहायता, ई-शिक्षाकोश डेटा और परीक्षा परिणाम — सब कुछ एक ही डिजिटल परिसर में।
+                  </p>
+                  <div class="pt-2">
+                    <button onclick="navigateTo('portal')" class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-saffron-500 text-white font-extrabold text-xs sm:text-sm transition shadow">
+                      छात्र वेब पोर्टल खोलें →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- मुख्य पृष्ठ के अनुभाग -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+
+        <!-- क. सूचना पट्ट (3 पिन किए गए कार्ड) -->
+        <section class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b t-border pb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-6 bg-saffron-500 rounded-full"></span>
+              <h2 class="text-lg sm:text-xl font-black">सूचना पट्ट</h2>
+            </div>
+            <button onclick="navigateTo('notice')" class="text-xs sm:text-sm font-extrabold text-saffron-500 hover:underline flex items-center gap-1">
+              <span>सभी सूचनाएं देखें</span>
+              <i class="ph ph-arrow-right"></i>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <article class="tilt-card t-surface border border-t-4 border-t-rose-500 rounded-2xl p-5 space-y-2">
+              <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded bg-rose-500/10 text-rose-600">नवीनतम • पंजीकरण</span>
+              <h3 class="font-extrabold text-base">कक्षा 9वीं एवं 11वीं बोर्ड पंजीकरण (2026–27)</h3>
+              <p class="t-text-sec text-xs sm:text-sm leading-relaxed">
+                बोर्ड परीक्षा हेतु कक्षा 9वीं एवं 11वीं का पंजीकरण प्रारंभ हो चुका है। सभी विद्यार्थी अपने संबंधित वर्ग शिक्षक से संपर्क कर पंजीकरण प्रपत्र प्राप्त करें एवं समय पर जमा करें।
+              </p>
+            </article>
+
+            <article class="tilt-card t-surface border border-t-4 border-t-sky-500 rounded-2xl p-5 space-y-2">
+              <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded bg-sky-500/10 text-sky-600">परीक्षा समय-सारणी</span>
+              <h3 class="font-extrabold text-base">सितम्बर 2026 परीक्षा कार्यक्रम उपलब्ध</h3>
+              <p class="t-text-sec text-xs sm:text-sm leading-relaxed">
+                कक्षा 9वीं, 10वीं, 11वीं (त्रैमासिक) एवं 12वीं (अर्द्धवार्षिक) की संपूर्ण परीक्षा समय-सारणी "शैक्षिक → समय-सारणी" पर देखी जा सकती है।
+              </p>
+            </article>
+
+            <article class="tilt-card t-surface border border-t-4 border-t-emerald-500 rounded-2xl p-5 space-y-2">
+              <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600">डिजिटल सेवाएं</span>
+              <h3 class="font-extrabold text-base">ऑनलाइन बोनाफाइड एवं APAAR आईडी पोर्टल</h3>
+              <p class="t-text-sec text-xs sm:text-sm leading-relaxed">
+                छात्र-छात्राएं अब घर बैठे ऑनलाइन बोनाफाइड प्रमाण पत्र जनरेट कर सकते हैं, अपनी APAAR आईडी खोज सकते हैं एवं Filo AI ऐप से अध्ययन सहायता ले सकते हैं।
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ख. उपयोगी त्वरित लिंक -->
+        <section class="space-y-4">
+          <div class="flex items-center gap-2.5 border-b t-border pb-2.5">
+            <span class="w-1.5 h-6 bg-sky-500 rounded-full"></span>
+            <h2 class="text-lg sm:text-xl font-black">उपयोगी त्वरित लिंक</h2>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <button onclick="navigateTo('notice')" class="tilt-card t-surface border rounded-2xl p-4 text-center flex flex-col items-center justify-center gap-2 hover:border-saffron-500 transition">
+              <div class="w-11 h-11 rounded-xl bg-navy-900 text-white flex items-center justify-center text-xl shadow"><i class="ph ph-bell-ringing"></i></div>
+              <span class="font-extrabold text-xs sm:text-sm">महत्वपूर्ण सूचना</span>
+            </button>
+
+            <a href="https://ashish9singh.github.io/bseb/" target="_blank" rel="noopener" class="tilt-card t-surface border rounded-2xl p-4 text-center flex flex-col items-center justify-center gap-2 hover:border-amber-500 transition">
+              <div class="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xl shadow"><i class="ph ph-certificate"></i></div>
+              <span class="font-extrabold text-xs sm:text-sm">बोनाफाइड प्रमाण पत्र</span>
+            </a>
+
+            <button onclick="navigateTo('timetable')" class="tilt-card t-surface border rounded-2xl p-4 text-center flex flex-col items-center justify-center gap-2 hover:border-saffron-500 transition">
+              <div class="w-11 h-11 rounded-xl bg-saffron-500 text-white flex items-center justify-center text-xl shadow"><i class="ph ph-calendar-check"></i></div>
+              <span class="font-extrabold text-xs sm:text-sm">परीक्षा समय-सारणी</span>
+            </button>
+
+            <button onclick="navigateTo('apaar')" class="tilt-card t-surface border rounded-2xl p-4 text-center flex flex-col items-center justify-center gap-2 hover:border-emerald-500 transition">
+              <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl shadow"><i class="ph ph-identification-card"></i></div>
+              <span class="font-extrabold text-xs sm:text-sm">APAAR आईडी खोजें</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ग. कक्षा शिक्षक खोजक (सभी 24 वर्ग शिक्षकों की जानकारी) -->
+        <section class="t-surface border rounded-3xl p-5 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b t-border pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-6 bg-saffron-500 rounded-full"></span>
+              <h2 class="text-lg sm:text-xl font-black">वर्ग शिक्षक खोजक (Class Teacher Finder)</h2>
+            </div>
+            <button onclick="navigateTo('legacy')" class="text-xs font-extrabold text-saffron-500 hover:underline">
+              सभी 24 शिक्षकों की सूची देखें →
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="finderClass" class="block text-xs font-extrabold t-text-sec">1. कक्षा चुनें (Class)</label>
+              <select id="finderClass" onchange="handleClassDropdownChange()" class="t-subtle border w-full rounded-xl p-3 text-sm font-bold outline-none focus:border-saffron-500">
+                <option value="" selected disabled>-- कक्षा चुनें --</option>
+                <option value="IX">कक्षा 9वीं (Class IX)</option>
+                <option value="X">कक्षा 10वीं (Class X)</option>
+                <option value="XI">कक्षा 11वीं (विज्ञान / कला)</option>
+                <option value="XII">कक्षा 12वीं (विज्ञान / कला)</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="finderSection" class="block text-xs font-extrabold t-text-sec">2. सेक्शन / संकाय चुनें (Section)</label>
+              <select id="finderSection" disabled onchange="triggerTeacherModalLaunch()" class="t-subtle border w-full rounded-xl p-3 text-sm font-bold outline-none focus:border-saffron-500 disabled:opacity-50 disabled:cursor-not-allowed">
+                <option value="" selected disabled>-- पहले कक्षा चुनें --</option>
+              </select>
+            </div>
+          </div>
+          <p class="t-text-muted text-xs font-medium">* सेक्शन चुनते ही आपके निर्धारित वर्ग शिक्षक (Class Teacher) का नाम स्क्रीन पर आ जाएगा।</p>
+        </section>
+
+        <!-- घ. हमारे विद्यालय के बारे में (1942 की विरासत) एवं ई-शिक्षाकोश छात्र नामांकन तालिका -->
+        <section class="t-surface border rounded-3xl p-5 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-2.5">
+              <div class="inline-flex items-center gap-2">
+                <span class="w-1.5 h-5 bg-saffron-500 rounded-full"></span>
+                <h2 class="text-lg sm:text-xl font-black">हमारे विद्यालय के बारे में (स्थापना 1942)</h2>
+              </div>
+              <p class="t-text-sec text-xs sm:text-sm leading-relaxed font-medium">
+                <strong>सरस्वती विद्या निकेतन / राजकीयकृत उच्च विद्यालय वीर ओइयारा, धनरुआ (पटना)</strong> की स्थापना वर्ष <strong>1942</strong> में ग्रामीण क्षेत्र के विद्यार्थियों को गुणवत्तापूर्ण माध्यमिक एवं उच्च माध्यमिक शिक्षा प्रदान करने के उद्देश्य से की गई थी। प्राचीन बुढ़वा महादेव मंदिर एवं ऐतिहासिक वीर मेला परिसर के समीप स्थित यह विद्यालय आज <strong>कक्षा 9 से 12 (BSEB)</strong> के <strong>1,284 से अधिक विद्यार्थियों</strong> को अनुशासित कक्षा शिक्षण, <strong>11 BHR बटालियन एनसीसी</strong> प्रशिक्षण तथा आधुनिक <strong>डिजिटल एवं आर्टिफिशियल इंटेलिजेंस (AI)</strong> स्मार्ट शिक्षा के माध्यम से उज्ज्वल भविष्य के लिए तैयार कर रहा है।
+              </p>
+            </div>
+
+            <!-- कुल नामांकन आँकड़े -->
+            <div class="lg:col-span-5 grid grid-cols-3 gap-2.5 text-center">
+              <div class="rounded-2xl p-3 bg-sky-500/10 border border-sky-500/25">
+                <span class="text-[11px] font-extrabold text-sky-600 block">कुल छात्र (लड़के)</span>
+                <span class="text-xl sm:text-2xl font-black text-sky-700">648</span>
+              </div>
+              <div class="rounded-2xl p-3 bg-pink-500/10 border border-pink-500/25">
+                <span class="text-[11px] font-extrabold text-pink-600 block">कुल छात्राएं (लड़कियां)</span>
+                <span class="text-xl sm:text-2xl font-black text-pink-700">636</span>
+              </div>
+              <div class="rounded-2xl p-3 bg-emerald-500/10 border border-emerald-500/25">
+                <span class="text-[11px] font-extrabold text-emerald-600 block">कुल विद्यार्थी</span>
+                <span class="text-xl sm:text-2xl font-black text-emerald-700">1,284</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- कक्षावार छात्र नामांकन डेटा तालिका (ई-शिक्षाकोश) -->
+          <div class="space-y-2 pt-4 border-t t-border">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm sm:text-base font-black flex items-center gap-2">
+                <i class="ph ph-chart-bar text-emerald-500"></i>
+                <span>कक्षावार छात्र नामांकन विवरण</span>
+              </h3>
+              <span class="t-text-muted text-[11px] font-bold">स्रोत: ई-शिक्षाकोश (e-Shikshakosh)</span>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border t-border">
+              <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="t-subtle border-b t-border font-extrabold text-xs">
+                  <tr>
+                    <th class="px-4 py-3">कक्षा</th>
+                    <th class="px-4 py-3 text-center text-sky-600">लड़के (छात्र)</th>
+                    <th class="px-4 py-3 text-center text-pink-600">लड़कियां (छात्राएं)</th>
+                    <th class="px-4 py-3 text-center text-emerald-600">कुल योग</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y t-border font-bold">
+                  <tr><td class="px-4 py-2.5 font-extrabold">कक्षा 9वीं</td><td class="px-4 py-2.5 text-center">176</td><td class="px-4 py-2.5 text-center">198</td><td class="px-4 py-2.5 text-center font-black text-emerald-600">374</td></tr>
+                  <tr><td class="px-4 py-2.5 font-extrabold">कक्षा 10वीं</td><td class="px-4 py-2.5 text-center">169</td><td class="px-4 py-2.5 text-center">161</td><td class="px-4 py-2.5 text-center font-black text-emerald-600">330</td></tr>
+                  <tr><td class="px-4 py-2.5 font-extrabold">कक्षा 11वीं</td><td class="px-4 py-2.5 text-center">129</td><td class="px-4 py-2.5 text-center">144</td><td class="px-4 py-2.5 text-center font-black text-emerald-600">273</td></tr>
+                  <tr><td class="px-4 py-2.5 font-extrabold">कक्षा 12वीं</td><td class="px-4 py-2.5 text-center">174</td><td class="px-4 py-2.5 text-center">133</td><td class="px-4 py-2.5 text-center font-black text-emerald-600">307</td></tr>
+                  <tr class="t-subtle font-black">
+                    <td class="px-4 py-3">महायोग (कुल)</td>
+                    <td class="px-4 py-3 text-center text-sky-600">648</td>
+                    <td class="px-4 py-3 text-center text-pink-600">636</td>
+                    <td class="px-4 py-3 text-center text-emerald-600">1,284</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ङ. त्वरित संपर्क कार्ड -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a href="https://forms.gle/EeJWVP8NGAUwygtr7" target="_blank" rel="noopener" class="tilt-card t-surface border rounded-2xl p-4 flex items-center gap-3.5 hover:border-saffron-500 transition">
+            <div class="w-11 h-11 rounded-xl bg-saffron-500/15 text-saffron-600 flex items-center justify-center text-xl shrink-0"><i class="ph ph-chat-circle-dots"></i></div>
+            <div>
+              <h3 class="font-extrabold text-sm">प्रश्न पूछना है?</h3>
+              <p class="t-text-muted text-xs font-medium">सहायता एवं पूछताछ फ़ॉर्म भरें</p>
+            </div>
+          </a>
+
+          <a href="https://api.whatsapp.com/send/?phone=917257805724&text=Hii" target="_blank" rel="noopener" class="tilt-card t-surface border rounded-2xl p-4 flex items-center gap-3.5 hover:border-emerald-500 transition">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center text-xl shrink-0"><i class="ph ph-whatsapp-logo"></i></div>
+            <div>
+              <h3 class="font-extrabold text-sm">व्हाट्सएप करें</h3>
+              <p class="text-emerald-600 text-xs font-extrabold">+91 7257805724 • सीधे संवाद हेतु क्लिक करें</p>
+            </div>
+          </a>
+
+          <a href="mailto:hsveer1942@gmail.com" class="tilt-card t-surface border rounded-2xl p-4 flex items-center gap-3.5 hover:border-sky-500 transition">
+            <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-600 flex items-center justify-center text-xl shrink-0"><i class="ph ph-envelope-simple"></i></div>
+            <div class="min-w-0">
+              <h3 class="font-extrabold text-sm">ईमेल भेजें</h3>
+              <p class="t-text-muted text-xs font-medium truncate">hsveer1942@gmail.com</p>
+            </div>
+          </a>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ***********************************************************************
+         पृष्ठ 2: सूचना पट्ट पृष्ठ (#notice) — गूगल शीट्स लाइव सिंक सुविधा सहित
+    ************************************************************************ -->
+    <div id="view-notice" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <div class="t-surface border rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold text-saffron-500">आधिकारिक बुलेटिन</span>
+          <h2 class="text-2xl sm:text-3xl font-black mt-1">विद्यालय सूचना पट्ट</h2>
+          <p class="t-text-sec text-xs sm:text-sm mt-1 font-medium">श्रेणी के अनुसार सूचनाएं छांटें, खोजें या सीधे व्हाट्सएप पर साझा करें।</p>
+        </div>
+        <div id="notice-sheet-badge" class="t-subtle border px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2 self-start md:self-center">
+          <i class="ph ph-table text-emerald-500 text-base"></i>
+          <span id="notice-sync-label">गूगल शीट लाइव सिंक तैयार</span>
+        </div>
+      </div>
+
+      <!-- फ़िल्टर और खोज नियंत्रण -->
+      <div class="t-surface border rounded-2xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2" id="noticeFilterBtns">
+          <button onclick="filterNotices('all', this)" class="notice-fbtn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-saffron-500 text-white">सभी सूचनाएं</button>
+          <button onclick="filterNotices('general', this)" class="notice-fbtn t-subtle border px-3.5 py-1.5 rounded-full text-xs font-extrabold">सामान्य</button>
+          <button onclick="filterNotices('exam', this)" class="notice-fbtn t-subtle border px-3.5 py-1.5 rounded-full text-xs font-extrabold">परीक्षा</button>
+          <button onclick="filterNotices('urgent', this)" class="notice-fbtn t-subtle border px-3.5 py-1.5 rounded-full text-xs font-extrabold">आवश्यक</button>
+        </div>
+        <input type="text" id="noticeSearchInput" oninput="renderNoticesGrid()" placeholder="सूचना खोजें..." class="t-subtle border rounded-xl px-4 py-2 text-xs sm:text-sm font-medium outline-none focus:border-saffron-500 sm:w-64" />
+      </div>
+
+      <!-- गतिशील सूचना ग्रिड -->
+      <div id="noticesGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="noticeEmptyMsg" class="hidden t-surface border rounded-2xl p-8 text-center t-text-muted text-sm font-bold">
+        आपकी खोज के अनुसार कोई सूचना उपलब्ध नहीं है।
+      </div>
+    </div>
+
+    <!-- ***********************************************************************
+         पृष्ठ 3: हमारे बारे में -> विद्यालय की विरासत एवं संपूर्ण 24 शिक्षक सूची (#legacy)
+    ************************************************************************ -->
+    <div id="view-legacy" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <!-- ऐतिहासिक परिचय -->
+      <div class="t-surface border rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-saffron-500/10 text-saffron-600 text-xs font-extrabold">
+          <i class="ph ph-scroll"></i> 1942 – 2026 • वीर ओइयारा, धनरुआ (पटना)
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black">विद्यालय की विरासत एवं शिक्षक परिवार</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 t-text-sec text-xs sm:text-sm leading-relaxed font-medium">
+          <p>
+            <strong>सरस्वती विद्या निकेतन / राजकीयकृत उच्च विद्यालय वीर ओइयारा</strong> शिक्षा, संस्कार और समर्पण का एक प्रतिष्ठित केंद्र है, जो वर्ष <strong>1942</strong> से क्षेत्र के विद्यार्थियों को गुणवत्तापूर्ण शिक्षा प्रदान करते हुए उनके उज्ज्वल भविष्य का निर्माण कर रहा है। यह विद्यालय अपने अनुशासित वातावरण, शैक्षणिक उत्कृष्टता और निरंतर प्रगति के लिए जाना जाता है।
+          </p>
+          <p>
+            हमारे विद्यालय की वास्तविक शक्ति यहाँ कार्यरत <strong>24 अत्यंत योग्य, अनुभवी, कर्मठ एवं समर्पित शिक्षकगण</strong> हैं। आधुनिक शिक्षण पद्धतियों तथा डिजिटल एवं AI उपकरणों के माध्यम से हमारे शिक्षक विद्यार्थियों में विषय की गहन समझ, आत्मविश्वास, नेतृत्व क्षमता और नैतिक मूल्यों का विकास करते हैं।
+          </p>
+        </div>
+      </div>
+
+      <!-- पूर्ण खोजने योग्य एवं फ़िल्टर करने योग्य 24 शिक्षकों की तालिका -->
+      <div class="t-surface border rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b t-border pb-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-black">राजकीयकृत उच्च विद्यालय वीर ओइयारा — वर्ग शिक्षक निर्देशिका</h3>
+            <p class="t-text-muted text-xs mt-0.5 font-semibold">कक्षावार एवं संकायवार वर्ग शिक्षकों की सूची (कुल: 24 शिक्षक)</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <select id="dirClassFilter" onchange="renderDirectoryTable()" class="t-subtle border rounded-xl px-3 py-2 text-xs sm:text-sm font-bold outline-none focus:border-saffron-500">
+              <option value="ALL">सभी कक्षाएं</option>
+              <option value="IX">कक्षा 9वीं (IX)</option>
+              <option value="X">कक्षा 10वीं (X)</option>
+              <option value="XI">कक्षा 11वीं (XI)</option>
+              <option value="XII">कक्षा 12वीं (XII)</option>
+            </select>
+            <select id="dirStreamFilter" onchange="renderDirectoryTable()" class="t-subtle border rounded-xl px-3 py-2 text-xs sm:text-sm font-bold outline-none focus:border-saffron-500">
+              <option value="ALL">सभी संकाय</option>
+              <option value="SCIENCE">विज्ञान (Science)</option>
+              <option value="ARTS">कला (Arts)</option>
+              <option value="General">सामान्य (कक्षा 9वीं व 10वीं)</option>
+            </select>
+            <input type="text" id="dirSearchInput" oninput="renderDirectoryTable()" placeholder="शिक्षक का नाम खोजें..." class="t-subtle border rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium outline-none focus:border-saffron-500" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border t-border">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="t-subtle border-b t-border font-extrabold text-xs">
+              <tr>
+                <th class="px-4 py-3 text-center w-16">क्रम सं.</th>
+                <th class="px-4 py-3">संकाय (Faculty)</th>
+                <th class="px-4 py-3 text-center">कक्षा</th>
+                <th class="px-4 py-3 text-center">सेक्शन</th>
+                <th class="px-4 py-3">वर्ग शिक्षक (Class Teacher)</th>
+              </tr>
+            </thead>
+            <tbody id="directoryTableBody" class="divide-y t-border font-bold"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ***********************************************************************
+         पृष्ठ 4: हमारे बारे में -> राष्ट्रीय कैडेट कोर (NCC) (#ncc)
+    ************************************************************************ -->
+    <div id="view-ncc" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <div class="t-surface border rounded-3xl p-6 sm:p-10 space-y-6">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="px-3.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 font-extrabold text-xs">11 BHR बटालियन एनसीसी</span>
+          <span class="px-3.5 py-1 rounded-full bg-saffron-500/15 text-saffron-600 font-extrabold text-xs">आदर्श वाक्य: "एकता और अनुशासन"</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-black">राष्ट्रीय कैडेट कोर (NCC)</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 space-y-4 t-text-sec text-sm leading-relaxed font-medium">
+            <p>
+              <strong>राष्ट्रीय कैडेट कोर (एनसीसी)</strong> भारतीय सशस्त्र बलों की युवा शाखा है जिसका मुख्यालय नई दिल्ली, भारत में है। यह त्रि-सेवा संगठन के रूप में स्वैच्छिक आधार पर स्कूल और कॉलेज के छात्रों के लिए खुला है, जिसमें सेना, नौसेना और वायु सेना शामिल हैं। कैडेटों को छोटे हथियारों और ड्रिल में बुनियादी सैन्य प्रशिक्षण दिया जाता है।
+            </p>
+            <p>
+              भारत में एनसीसी का गठन <strong>1948</strong> में हुआ था। 12 अक्टूबर 1980 को 12वीं केंद्रीय सलाहकार समिति की बैठक में एनसीसी के आदर्श वाक्य के रूप में <strong>"एकता और अनुशासन"</strong> का चयन और घोषणा की गई।
+            </p>
+            <div class="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-2">
+              <h3 class="font-extrabold text-base text-emerald-700">वीर ओइयारा इकाई — 11 BHR बटालियन एनसीसी</h3>
+              <p class="text-xs sm:text-sm">
+                वीर ओइयारा स्थित <strong>11 बीएचआर बटालियन एनसीसी</strong> ने निरंतर अनुशासन, नेतृत्व और राष्ट्रसेवा की भावना से कैडेट्स को प्रशिक्षित किया है। <strong>एएनओ डॉ. आशीष कुमार</strong> के कुशल मार्गदर्शन में कैडेट्स ने ड्रिल, एनसीसी कैंपों, परेड तथा सामाजिक जागरूकता कार्यक्रमों में सराहनीय उपलब्धियाँ हासिल की हैं, जिससे संस्थान एवं एनसीसी यूनिट का गौरव बढ़ा है।
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 t-subtle border rounded-2xl p-5 space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-red-600 via-blue-900 to-sky-500 text-white flex items-center justify-center text-3xl shadow-lg">
+              <i class="ph ph-medal-military"></i>
+            </div>
+            <h3 class="font-extrabold text-base">एनसीसी इकाई की मुख्य विशेषताएं</h3>
+            <ul class="space-y-2.5 text-xs sm:text-sm t-text-sec font-bold">
+              <li class="flex items-center gap-2"><i class="ph ph-check-circle text-emerald-500 text-base"></i> इकाई: 11 BHR बटालियन एनसीसी</li>
+              <li class="flex items-center gap-2"><i class="ph ph-check-circle text-emerald-500 text-base"></i> एएनओ (ANO): डॉ. आशीष कुमार</li>
+              <li class="flex items-center gap-2"><i class="ph ph-check-circle text-emerald-500 text-base"></i> वार्षिक प्रशिक्षण शिविर (ATC कैंप)</li>
+              <li class="flex items-center gap-2"><i class="ph ph-check-circle text-emerald-500 text-base"></i> स्वतंत्रता एवं गणतंत्र दिवस परेड</li>
+              <li class="flex items-center gap-2"><i class="ph ph-check-circle text-emerald-500 text-base"></i> सामाजिक जागरूकता एवं सेवा अभियान</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ***********************************************************************
+         पृष्ठ 5: शैक्षिक -> नामांकन प्रक्रिया एवं आवश्यक दस्तावेज़ (#admission)
+    ************************************************************************ -->
+    <div id="view-admission" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 7-चरणीय नामांकन प्रक्रिया -->
+        <div class="lg:col-span-7 t-surface border border-t-4 border-t-indigo-600 rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="flex items-center gap-3 border-b t-border pb-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-600 flex items-center justify-center text-xl">📋</div>
+            <h2 class="text-lg sm:text-xl font-black">नामांकन की प्रक्रिया (7 चरण)</h2>
+          </div>
+          <ol class="space-y-3.5 text-xs sm:text-sm font-bold t-text-sec">
+            <li class="flex items-start gap-3"><span class="w-7 h-7 rounded-full bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">1</span><span>प्रधानाध्यापक या नामांकन प्रभारी से संपर्क करें।</span></li>
+            <li class="flex items-start gap-3"><span class="w-7 h-7 rounded-full bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">2</span><span>नामांकन प्रपत्र (Admission Form) प्राप्त करें और सावधानीपूर्वक भरें।</span></li>
+            <li class="flex items-start gap-3"><span class="w-7 h-7 rounded-full bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">3</span><span>आवश्यक दस्तावेज़ों की स्व-अभिप्रमाणित प्रतियां संलग्न करें।</span></li>
+            <li class="flex items-start gap-3"><span class="w-7 h-7 rounded-full bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">4</span><span>विद्यालय कार्यालय में दस्तावेज़ों का सत्यापन (Verification) कराया जाता है।</span></li>
+            <li class="flex items-start gap-3"><span class="w-7 h-7 rounded-full bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">5</span><span>निर्धारित नामांकन शुल्क (यदि लागू हो) जमा करें।</span></li>
+            <li class="flex items-start gap-3"><span class="w-7 h-7 rounded-full bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">6</span><span>नामांकन रजिस्टर में नाम दर्ज होने के बाद प्रवेश स्वीकृत हो जाता है।</span></li>
+            <li class="flex items-start gap-3"><span class="w-7 h-7 rounded-full bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">7</span><span>विद्यालय द्वारा छात्र का UDISE / E-Shikshakosh / BSEB पंजीकरण आगे किया जाता है।</span></li>
+          </ol>
+        </div>
+
+        <!-- पात्रता एवं ऑनलाइन आवेदन बटन -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="t-surface border border-t-4 border-t-emerald-600 rounded-3xl p-6 sm:p-8 space-y-4">
+            <div class="flex items-center gap-3 border-b t-border pb-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center text-xl">🎓</div>
+              <h2 class="text-lg sm:text-xl font-black">पात्रता (Eligibility)</h2>
+            </div>
+            <ul class="space-y-3 text-xs sm:text-sm font-bold t-text-sec">
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-black">✦</span><span>कक्षा 9वीं हेतु छात्र ने किसी मान्यता प्राप्त विद्यालय से कक्षा 8 उत्तीर्ण की हो।</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-black">✦</span><span>कक्षा 11वीं (विज्ञान/कला) हेतु कक्षा 10वीं (मैट्रिक) उत्तीर्ण एवं OFSS आवंटन पत्र अनिवार्य है।</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-black">✦</span><span>आयु राज्य सरकार एवं विद्यालय के नियमों के अनुरूप हो।</span></li>
+            </ul>
+          </div>
+
+          <div class="t-surface border rounded-3xl p-6 text-center space-y-3">
+            <h3 class="font-black text-base">ऑनलाइन नामांकन आवेदन पोर्टल</h3>
+            <p class="t-text-muted text-xs font-medium">ऑनलाइन नामांकन प्रपत्र भरने के लिए नीचे दिए गए बटन पर क्लिक करें:</p>
+            <a href="https://script.google.com/macros/s/AKfycbxWiRSEJ3GYQxPRqf_Ca-E2i36vOgaYuS_9zLR3HJcKxAYiAk5KTZmbdkNNI5_VHLW2/exec" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-700 hover:from-indigo-700 hover:to-blue-800 text-white font-extrabold text-sm shadow-lg transition">
+              <span>🚀</span> नामांकन के लिए आवेदन करें
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11 आवश्यक दस्तावेज़ों की सूची -->
+      <div class="t-surface border border-t-4 border-t-cyan-600 rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="flex items-center gap-3 border-b t-border pb-3">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-600 flex items-center justify-center text-xl">📁</div>
+          <h2 class="text-lg sm:text-xl font-black">आवश्यक दस्तावेज़ (11 दस्तावेज़ों की सूची)</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm font-bold">
+          <div class="t-subtle border rounded-xl p-3 flex items-center gap-2.5"><span class="text-cyan-600 font-black">✓</span> कक्षा 8 / कक्षा 10 उत्तीर्ण अंकपत्र / प्रगति पत्र</div>
+          <div class="t-subtle border rounded-xl p-3 flex items-center gap-2.5"><span class="text-cyan-600 font-black">✓</span> विद्यालय स्थानांतरण प्रमाणपत्र (TC / SLC)</div>
+          <div class="t-subtle border rounded-xl p-3 flex items-center gap-2.5"><span class="text-cyan-600 font-black">✓</span> जन्म प्रमाणपत्र या आयु प्रमाण पत्र</div>
+          <div class="t-subtle border rounded-xl p-3 flex items-center gap-2.5"><span class="text-cyan-600 font-black">✓</span> आधार कार्ड (छात्र का)</div>
+          <div class="t-subtle border rounded-xl p-3 flex items-center gap-2.5"><span class="text-cyan-600 font-black">✓</span> आधार कार्ड (अभिभावक का)</div>
+          <div class="t-subtle border rounded-xl p-3 flex items-center gap-2.5"><span class="text-cyan-600 font-black">✓</span> पासपोर्ट आकार के 4 रंगीन फोटो</div>
+          <div class="t-subtle border rounded-xl p-3 flex items-center gap-2.5"><span class="text-cyan-600 font-black">✓</span> निवास प्रमाण पत्र</div>
+          <div class="t-subtle border rounded-xl p-3 flex items-center gap-2.5"><span class="text-cyan-600 font-black">✓</span> जाति प्रमाण पत्र (आरक्षण हेतु)</div>
+          <div class="t-subtle border rounded-xl p-3 flex items-center gap-2.5"><span class="text-cyan-600 font-black">✓</span> आय प्रमाण पत्र (छात्रवृत्ति हेतु)</div>
+          <div class="t-subtle border rounded-xl p-3 flex items-center gap-2.5"><span class="text-cyan-600 font-black">✓</span> बैंक खाता पासबुक की प्रति (छात्रवृत्ति हेतु)</div>
+          <div class="t-subtle border rounded-xl p-3 flex items-center gap-2.5"><span class="text-cyan-600 font-black">✓</span> सक्रिय मोबाइल नंबर एवं ईमेल आईडी</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ***********************************************************************
+         पृष्ठ 6: शैक्षिक -> परीक्षा समय-सारणी (#timetable)
+    ************************************************************************ -->
+    <div id="view-timetable" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <div class="t-surface border rounded-3xl overflow-hidden">
+        <div class="bg-gradient-to-r from-navy-900 to-blue-800 text-white p-6 text-center">
+          <h2 class="text-xl sm:text-2xl font-black">बिहार विद्यालय परीक्षा समिति (BSEB), पटना — परीक्षा कार्यक्रम</h2>
+          <p class="text-xs sm:text-sm text-blue-200 mt-1 font-semibold">माह: सितम्बर 2026 (प्रथम पाली: 09:30 AM – 12:45 PM | द्वितीय पाली: 02:00 PM – 05:15 PM)</p>
+        </div>
+
+        <!-- कक्षा टैब्स -->
+        <div class="t-subtle p-2 flex flex-wrap gap-2 border-b t-border">
+          <button onclick="switchRoutineTab('tt-9-10', this)" class="tt-tab-btn flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-saffron-500 text-white shadow">कक्षा 9वीं एवं 10वीं</button>
+          <button onclick="switchRoutineTab('tt-11', this)" class="tt-tab-btn flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm t-surface border">कक्षा 11वीं (त्रैमासिक)</button>
+          <button onclick="switchRoutineTab('tt-12', this)" class="tt-tab-btn flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm t-surface border">कक्षा 12वीं (अर्द्धवार्षिक)</button>
+        </div>
+
+        <!-- टैब 1: कक्षा 9वीं एवं 10वीं -->
+        <div id="tt-9-10" class="tt-panel p-4 sm:p-6 space-y-4">
+          <div class="overflow-x-auto rounded-2xl border t-border">
+            <table class="w-full text-xs sm:text-sm text-left min-w-[600px]">
+              <thead class="t-subtle border-b t-border font-extrabold">
+                <tr>
+                  <th class="p-3.5">परीक्षा की तिथि / दिन</th>
+                  <th class="p-3.5">प्रथम पाली (09:30 AM से 12:45 PM)</th>
+                  <th class="p-3.5">द्वितीय पाली (02:00 PM से 05:15 PM)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y t-border font-semibold">
+                <tr>
+                  <td class="p-3.5 font-extrabold">21.09.2026 (सोमवार)</td>
+                  <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-purple-500/15 text-purple-600 font-bold text-xs">मातृभाषा</span> 101-हिन्दी, 102-बांग्ला, 103-उर्दू एवं 104-मैथिली</td>
+                  <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-purple-500/15 text-purple-600 font-bold text-xs">द्वितीय भारतीय भाषा</span> 105-संस्कृत, 106-हिन्दी, 107-अरबी, 108-फारसी एवं 109-भोजपुरी</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-extrabold">22.09.2026 (मंगलवार)</td>
+                  <td class="p-3.5"><strong>112 - विज्ञान</strong> (09:30 AM – 12:15 PM)<br><span class="t-text-muted text-xs">125 - संगीत (केवल दृष्टिबाधित परीक्षार्थियों के लिए)</span></td>
+                  <td class="p-3.5"><strong>111 - सामाजिक विज्ञान</strong> (02:00 PM – 04:45 PM)</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-extrabold">23.09.2026 (बुधवार)</td>
+                  <td class="p-3.5"><strong>110 - गणित</strong> (09:30 AM – 12:45 PM)<br><span class="t-text-muted text-xs">126 - गृह विज्ञान (केवल दृष्टिबाधित परीक्षार्थियों के लिए)</span></td>
+                  <td class="p-3.5"><strong>113 - अंग्रेजी (सामान्य)</strong> (02:00 PM – 05:15 PM)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/25 text-xs font-bold">
+            <strong>विशेष निर्देश:</strong> सभी पालियों में 15 मिनट का आरम्भिक समय प्रश्न पत्र पढ़ने (Cool-off) हेतु दिया गया है। दृष्टिबाधित परीक्षार्थी गणित के स्थान पर गृह विज्ञान एवं विज्ञान के स्थान पर संगीत विषय की परीक्षा में सम्मिलित होंगे।
+          </div>
+        </div>
+
+        <!-- टैब 2: कक्षा 11वीं -->
+        <div id="tt-11" class="tt-panel hidden p-4 sm:p-6">
+          <div class="overflow-x-auto rounded-2xl border t-border">
+            <table class="w-full text-xs sm:text-sm text-left min-w-[620px]">
+              <thead class="t-subtle border-b t-border font-extrabold">
+                <tr>
+                  <th class="p-3.5">तिथि एवं दिन</th>
+                  <th class="p-3.5">प्रथम पाली (09:30 AM – 12:45 PM)</th>
+                  <th class="p-3.5">द्वितीय पाली (02:00 PM – 05:15 PM)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y t-border font-semibold">
+                <tr>
+                  <td class="p-3.5 font-extrabold">18.09.2026 (शुक्रवार)</td>
+                  <td class="p-3.5"><span class="text-sky-600 font-bold">[विज्ञान]</span> 117-भौतिकी (Physics) | <span class="text-amber-600 font-bold">[कला]</span> 320-दर्शनशास्त्र</td>
+                  <td class="p-3.5"><span class="text-sky-600 font-bold">[विज्ञान]</span> 118-रसायनशास्त्र (Chemistry) | <span class="text-amber-600 font-bold">[कला]</span> 322-राजनीति विज्ञान</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-extrabold">19.09.2026 (शनिवार)</td>
+                  <td class="p-3.5"><span class="text-sky-600 font-bold">[विज्ञान]</span> 121-गणित (Mathematics) | <span class="text-amber-600 font-bold">[कला]</span> 327-गणित</td>
+                  <td class="p-3.5"><span class="text-sky-600 font-bold">[विज्ञान]</span> 119-जीवविज्ञान (Biology) | <span class="text-amber-600 font-bold">[कला]</span> 323-भूगोल</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-extrabold">21.09.2026 (सोमवार)</td>
+                  <td class="p-3.5">105 / 205 / 305 - अंग्रेजी (अनिवार्य भाषा)</td>
+                  <td class="p-3.5">106 / 206 / 306 - हिन्दी (अनिवार्य भाषा)</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-extrabold">22.09.2026 (मंगलवार)</td>
+                  <td class="p-3.5">उर्दू, मैथिली, संस्कृत, प्राकृत, मगही, भोजपुरी, अरबी, फारसी, पाली, बांग्ला</td>
+                  <td class="p-3.5"><span class="text-amber-600 font-bold">[कला]</span> 324-मनोविज्ञान (Psychology)</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-extrabold">23.09.2026 (बुधवार)</td>
+                  <td class="p-3.5"><span class="text-sky-600 font-bold">[विज्ञान]</span> 120-कृषि | <span class="text-amber-600 font-bold">[कला]</span> 326-अर्थशास्त्र</td>
+                  <td class="p-3.5"><span class="text-amber-600 font-bold">[कला]</span> 325-समाजशास्त्र (Sociology)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- टैब 3: कक्षा 12वीं -->
+        <div id="tt-12" class="tt-panel hidden p-4 sm:p-6">
+          <div class="overflow-x-auto rounded-2xl border t-border">
+            <table class="w-full text-xs sm:text-sm text-left min-w-[620px]">
+              <thead class="t-subtle border-b t-border font-extrabold">
+                <tr>
+                  <th class="p-3.5">तिथि एवं दिन</th>
+                  <th class="p-3.5">प्रथम पाली (09:30 AM – 12:45 PM)</th>
+                  <th class="p-3.5">द्वितीय पाली (02:00 PM – 05:15 PM)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y t-border font-semibold">
+                <tr>
+                  <td class="p-3.5 font-extrabold">18.09.2026 (शुक्रवार)</td>
+                  <td class="p-3.5"><span class="text-sky-600 font-bold">[विज्ञान]</span> 117-भौतिकी | <span class="text-amber-600 font-bold">[कला]</span> 320-दर्शनशास्त्र</td>
+                  <td class="p-3.5"><span class="text-sky-600 font-bold">[विज्ञान]</span> 118-रसायनशास्त्र | <span class="text-amber-600 font-bold">[कला]</span> 322-राजनीति विज्ञान</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-extrabold">19.09.2026 (शनिवार)</td>
+                  <td class="p-3.5"><span class="text-sky-600 font-bold">[विज्ञान]</span> 121-गणित | <span class="text-amber-600 font-bold">[कला]</span> 327-गणित</td>
+                  <td class="p-3.5"><span class="text-sky-600 font-bold">[विज्ञान]</span> 119-जीवविज्ञान | <span class="text-amber-600 font-bold">[कला]</span> 323-भूगोल</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-extrabold">21.09.2026 (सोमवार)</td>
+                  <td class="p-3.5">105 / 205 / 305 - अंग्रेजी (अनिवार्य भाषा)</td>
+                  <td class="p-3.5">106 / 206 / 306 - हिन्दी (अनिवार्य भाषा)</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-extrabold">22.09.2026 (मंगलवार)</td>
+                  <td class="p-3.5">उर्दू, मैथिली, संस्कृत, प्राकृत, मगही, भोजपुरी, अरबी, फारसी, पाली, बांग्ला</td>
+                  <td class="p-3.5"><span class="text-amber-600 font-bold">[कला]</span> 324-मनोविज्ञान</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-extrabold">23.09.2026 (बुधवार)</td>
+                  <td class="p-3.5"><span class="text-sky-600 font-bold">[विज्ञान]</span> 120-कृषि | <span class="text-amber-600 font-bold">[कला]</span> 326-अर्थशास्त्र</td>
+                  <td class="p-3.5"><span class="text-amber-600 font-bold">[कला]</span> 325-समाजशास्त्र</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-extrabold">24.09.2026 (गुरुवार)</td>
+                  <td class="p-3.5"><span class="text-amber-600 font-bold">[कला]</span> 321-इतिहास (History)</td>
+                  <td class="p-3.5"><span class="text-amber-600 font-bold">[कला]</span> 318-संगीत (Music)</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-extrabold">26.09.2026 (शनिवार)</td>
+                  <td class="p-3.5"><span class="text-amber-600 font-bold">[कला]</span> 319-गृह विज्ञान (Home Science)</td>
+                  <td class="p-3.5 t-text-muted italic">— कोई परीक्षा नहीं —</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ***********************************************************************
+         पृष्ठ 7: शैक्षिक -> परीक्षा परिणाम पोर्टल एवं प्रिंटेबल A4 प्रगति पत्र (#result)
+    ************************************************************************ -->
+    <div id="view-result" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- बायाँ: विद्यालय आंतरिक प्रगति पत्र खोज पोर्टल -->
+        <div class="lg:col-span-6 t-surface border rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="text-center space-y-1">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-saffron-500/10 text-saffron-600 text-xs font-extrabold">
+              <i class="ph ph-exam"></i> विद्यालय आंतरिक परीक्षा परिणाम पोर्टल
+            </span>
+            <h2 class="text-2xl font-black">छात्र प्रगति पत्र पोर्टल</h2>
+            <p class="t-text-muted text-xs font-semibold">दर्ज करें: अंग्रेजी CAPITAL अक्षरों में छात्र का नाम एवं 4-अंकीय सत्यापन कोड</p>
+          </div>
+
+          <form id="resultSearchForm" class="space-y-4">
+            <div>
+              <label class="block text-xs font-extrabold mb-1">विद्यार्थी का नाम (अंग्रेजी CAPITAL अक्षरों में)</label>
+              <input type="text" id="resStudentName" required placeholder="उदाहरण: AARAV SHARMA" class="t-subtle border w-full rounded-xl px-4 py-3 text-sm font-bold uppercase outline-none focus:border-saffron-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold mb-1">4-अंकीय सत्यापन पिन / आधार के अंतिम 4 अंक</label>
+              <input type="text" id="resVerificationCode" maxlength="4" pattern="\d{4}" required placeholder="XXXX" class="t-subtle border w-full rounded-xl px-4 py-3 text-sm font-bold text-center tracking-[0.4em] outline-none focus:border-saffron-500" />
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white font-extrabold text-sm shadow-lg transition">
+              परिणाम खोजें
+            </button>
+          </form>
+
+          <div id="resErrorMsg" class="hidden p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 text-xs font-bold text-center"></div>
+        </div>
+
+        <!-- दायाँ: आधिकारिक BSEB मैट्रिक एवं इंटर बोर्ड परिणाम सर्वर -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="t-surface border rounded-3xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 text-[11px] font-extrabold">BSEB आधिकारिक अपडेट</span>
+              <span class="text-xs font-bold text-emerald-600 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> सर्वर लाइव है</span>
+            </div>
+            <h3 class="text-lg font-black">BSEB मैट्रिक (कक्षा 10वीं) परिणाम 2026</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <a href="https://matricbiharboard.com" target="_blank" rel="noopener" class="py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-saffron-500 text-white text-xs font-bold text-center transition">👉 सर्वर 1 (matricbiharboard.com)</a>
+              <a href="https://result.biharboardonline.org/" target="_blank" rel="noopener" class="py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-saffron-500 text-white text-xs font-bold text-center transition">👉 सर्वर 2 (result.biharboardonline)</a>
+            </div>
+          </div>
+
+          <div class="t-surface border rounded-3xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-600 text-[11px] font-extrabold">BSEB आधिकारिक अपडेट</span>
+              <span class="text-xs font-bold text-rose-600 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span> सर्वर लाइव है</span>
+            </div>
+            <h3 class="text-lg font-black">BSEB इंटरमीडिएट (कक्षा 12वीं) परिणाम 2026</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <a href="https://www.bsebexam.com/" target="_blank" rel="noopener" class="py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-saffron-500 text-white text-xs font-bold text-center transition">👉 सर्वर 1 (bsebexam.com)</a>
+              <a href="https://interbiharboard.com/" target="_blank" rel="noopener" class="py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-saffron-500 text-white text-xs font-bold text-center transition">👉 सर्वर 2 (interbiharboard.com)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- प्रिंट निर्देश पट्टी -->
+      <div id="rcPrintActionBar" class="hidden t-surface border border-sky-500/30 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="text-xs sm:text-sm font-bold text-sky-600">आपका प्रगति पत्र नीचे तैयार है! A4 PDF के रूप में सहेजने हेतु प्रिंट बटन दबाएं:</p>
+        <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow">
+          <i class="ph ph-printer text-lg"></i> प्रिंट करें / PDF सहेजें
+        </button>
+      </div>
+
+      <!-- प्रिंटेबल A4 प्रगति पत्र -->
+      <div id="reportCardWrapper" class="hidden overflow-x-auto t-surface border rounded-3xl p-3 sm:p-6">
+        <div id="reportCardArea" class="report-card-print p-5 sm:p-8 border-4 sm:border-8 border-double border-red-800 relative space-y-4">
+          <div class="text-center border-b-4 border-red-800 pb-3">
+            <h2 class="text-xl sm:text-2xl font-black text-red-800">सरस्वती विद्या निकेतन, धनरुआ, पटना</h2>
+            <h3 class="text-sm sm:text-base font-bold text-red-900">राजकीयकृत उच्च विद्यालय वीर ओइयारा, धनरुआ, पटना (स्थापना 1942)</h3>
+            <p class="text-[11px] font-bold text-slate-700 mt-1.5 bg-slate-100 inline-block px-3 py-1 rounded border">
+              प्रथम त्रैमासिक परीक्षा प्रगति पत्र / First Quarterly Examination Progress Report
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-y-2 gap-x-6 text-xs border-b border-slate-300 pb-3">
+            <div><span class="font-bold text-slate-500">विद्यार्थी का नाम:</span> <strong id="rcName" class="uppercase"></strong></div>
+            <div><span class="font-bold text-slate-500">अनुक्रमांक:</span> <strong id="rcRoll"></strong></div>
+            <div><span class="font-bold text-slate-500">पिता का नाम:</span> <strong id="rcFather"></strong></div>
+            <div><span class="font-bold text-slate-500">कक्षा एवं सेक्शन:</span> <strong id="rcClass"></strong></div>
+            <div><span class="font-bold text-slate-500">जन्म तिथि:</span> <strong id="rcDOB"></strong></div>
+            <div><span class="font-bold text-slate-500">ई-शिक्षाकोश आईडी:</span> <strong id="rcESK"></strong></div>
+            <div><span class="font-bold text-slate-500">पेन संख्या (PEN):</span> <strong id="rcPEN"></strong></div>
+            <div><span class="font-bold text-slate-500">सत्यापन आईडी:</span> <strong id="rcVerifyId"></strong></div>
+          </div>
+
+          <table class="w-full border-collapse border-2 border-slate-800 text-xs">
+            <thead>
+              <tr class="bg-red-50 text-slate-900 font-bold border-b-2 border-slate-800 text-center">
+                <th class="border border-slate-800 px-3 py-2 text-left">विषय विवरण</th>
+                <th class="border border-slate-800 px-3 py-2">अधिकतम अंक</th>
+                <th class="border border-slate-800 px-3 py-2">प्राप्तांक</th>
+                <th class="border border-slate-800 px-3 py-2">अभ्युक्ति</th>
+              </tr>
+            </thead>
+            <tbody id="marksTableBody" class="font-semibold"></tbody>
+          </table>
+
+          <div class="grid grid-cols-12 gap-4 items-center border-b border-slate-300 pb-3">
+            <div class="col-span-7 bg-slate-50 p-3 rounded border text-[10px] text-slate-600 space-y-1">
+              <p class="font-bold text-slate-800">मूल्यांकन नियम:</p>
+              <p>1. उत्तीर्ण होने के लिए प्रत्येक मुख्य विषय में न्यूनतम 33% अंक अनिवार्य हैं।</p>
+              <p>2. <strong>नियम:</strong> बिहार बोर्ड नियमानुसार अंग्रेजी विषय के प्राप्तांक कुल योग (500) तथा प्रतिशत में शामिल नहीं हैं।</p>
+            </div>
+            <div class="col-span-5 text-right space-y-1.5 text-xs">
+              <div><span class="font-bold text-slate-500">कुल प्राप्तांक:</span> <strong id="rcGrandTotal" class="ml-2 bg-slate-100 px-2 py-0.5 rounded border"></strong></div>
+              <div><span class="font-bold text-slate-500">प्रतिशत:</span> <strong id="rcPercentage" class="ml-2 text-blue-700"></strong></div>
+              <div><span class="font-bold text-slate-500">परीक्षा परिणाम:</span> <strong id="rcResult" class="ml-2"></strong></div>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-end text-[10px] text-slate-500 pt-2">
+            <div>
+              <p>यह एक कंप्यूटर जनित प्रति है, इसलिए डिजिटल रूप में किसी हस्ताक्षर की आवश्यकता नहीं है।</p>
+              <p>सत्यापन समय: <span id="rcTimestamp" class="font-mono font-bold"></span> | कनेक्शन आईपी: <span id="rcIpAddr" class="font-mono font-bold text-red-700">लोड हो रहा है...</span></p>
+            </div>
+            <div class="border border-dashed border-slate-400 rounded px-4 py-3 text-center font-bold text-[9px]">
+              विद्यालय द्वारा सत्यापित<br>(हस्ताक्षर एवं मोहर)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ***********************************************************************
+         पृष्ठ 8: शैक्षिक -> संपूर्ण वेब पोर्टल हब (#portal)
+    ************************************************************************ -->
+    <div id="view-portal" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <div class="t-surface border rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold text-sky-500">डिजिटल प्रवेश द्वार</span>
+          <h2 class="text-2xl sm:text-3xl font-black mt-1">बिहार बोर्ड एवं छात्र वेब पोर्टल हब</h2>
+          <p class="t-text-sec text-xs sm:text-sm mt-1 font-medium">विद्यालय की सभी डिजिटल सेवाएं, BSEB पोर्टल, ई-शिक्षाकोश, OFSS और छात्रवृत्ति लिंक एक ही स्थान पर।</p>
+        </div>
+        <input type="text" id="portalSearchInput" oninput="renderWebPortals()" placeholder="पोर्टल खोजें (जैसे: बोनाफाइड, OFSS, मेधासॉफ्ट)..." class="t-subtle border rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium outline-none focus:border-saffron-500 md:w-72" />
+      </div>
+
+      <div id="webPortalsContainer" class="space-y-8"></div>
+    </div>
+
+    <!-- ***********************************************************************
+         पृष्ठ 9: शैक्षिक -> संपूर्ण BSEB पाठ्यक्रम (#syllabus)
+    ************************************************************************ -->
+    <div id="view-syllabus" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <div class="t-surface border rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold text-rose-500">BSEB पाठ्यक्रम (2026–27)</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-1">कक्षा 9वीं से 12वीं का पाठ्यक्रम एवं विषय संरचना</h2>
+            <p class="t-text-sec text-xs sm:text-sm mt-1 font-medium">आधिकारिक विषय कोड, सैद्धांतिक/प्रायोगिक अंक विभाजन तथा SCERT / e-LOTS डिजिटल पाठ्यपुस्तक लिंक।</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://scert.bihar.gov.in/" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-saffron-500 text-white text-xs font-bold transition">SCERT बिहार</a>
+            <a href="https://bsebbihar.com/" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">e-LOTS डिजिटल पुस्तकालय</a>
+          </div>
+        </div>
+
+        <!-- संकाय फ़िल्टर बटन -->
+        <div class="flex flex-wrap gap-2 pt-2 border-t t-border">
+          <button onclick="filterSyllabus('9-10', this)" class="syl-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-saffron-500 text-white">कक्षा 9वीं एवं 10वीं (माध्यमिक)</button>
+          <button onclick="filterSyllabus('11-12-sc', this)" class="syl-btn t-subtle border px-4 py-2 rounded-xl text-xs font-extrabold">कक्षा 11वीं–12वीं विज्ञान (I.Sc)</button>
+          <button onclick="filterSyllabus('11-12-art', this)" class="syl-btn t-subtle border px-4 py-2 rounded-xl text-xs font-extrabold">कक्षा 11वीं–12वीं कला (I.A)</button>
+        </div>
+      </div>
+
+      <div id="syllabusCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+
+    <!-- ***********************************************************************
+         पृष्ठ 10: शैक्षिक -> 2026 शैक्षणिक एवं अवकाश कैलेंडर (#calendar)
+    ************************************************************************ -->
+    <div id="view-calendar" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <div class="t-surface border rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black">बिहार विद्यालय शैक्षणिक एवं अवकाश कैलेंडर 2026</h2>
+          <p class="t-text-muted text-xs mt-0.5 font-semibold">अवकाश, परीक्षा, परीक्षा फल या अभिभावक-शिक्षक बैठक (PTM) देखने हेतु रंगीन तिथियों पर कर्सर ले जाएं</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <select id="calMonthSelect" onchange="renderAcademicCalendar()" class="t-subtle border rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold outline-none focus:border-saffron-500">
+            <option value="year">संपूर्ण वर्ष (2026 - सभी 12 माह)</option>
+            <option value="0">जनवरी 2026</option>
+            <option value="1">फरवरी 2026</option>
+            <option value="2">मार्च 2026</option>
+            <option value="3">अप्रैल 2026</option>
+            <option value="4">मई 2026</option>
+            <option value="5">जून 2026</option>
+            <option value="6">जुलाई 2026</option>
+            <option value="7">अगस्त 2026</option>
+            <option value="8">सितम्बर 2026</option>
+            <option value="9">अक्टूबर 2026</option>
+            <option value="10">नवम्बर 2026</option>
+            <option value="11">दिसम्बर 2026</option>
+          </select>
+
+          <div class="flex flex-wrap items-center gap-3 text-xs font-extrabold">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500"></span> अवकाश</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500"></span> परीक्षा</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> परिणाम</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-purple-500"></span> PTM बैठक</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="calendarMonthsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </div>
+
+    <!-- ***********************************************************************
+         पृष्ठ 11: डाउनलोड -> प्रपत्र एवं बोनाफाइड प्रमाण पत्र केंद्र (#forms)
+    ************************************************************************ -->
+    <div id="view-forms" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <div class="t-surface border rounded-3xl p-6 sm:p-8">
+        <h2 class="text-2xl sm:text-3xl font-black">प्रपत्र (Forms) एवं बोनाफाइड प्रमाण पत्र डाउनलोड केंद्र</h2>
+        <p class="t-text-sec text-xs sm:text-sm mt-1 font-medium">कक्षा 9वीं से 12वीं के पंजीकरण/परीक्षा प्रपत्र (PDF) तथा ऑनलाइन बोनाफाइड प्रमाण पत्र पोर्टल।</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- कक्षा 9वीं -->
+        <div class="t-surface border border-t-4 border-t-blue-600 rounded-3xl overflow-hidden">
+          <div class="px-5 py-3.5 bg-blue-500/10 text-blue-700 font-extrabold text-sm">🎓 कक्षा 9वीं के प्रपत्र</div>
+          <div class="divide-y t-border">
+            <a href="https://drive.google.com/uc?export=download&id=1dyph6o41OUiEcskaxIvc2em8GzClzYN0" target="_blank" rel="noopener" class="p-4 flex items-center gap-3.5 hover:bg-saffron-500/5 transition">
+              <span class="text-2xl">📝</span>
+              <div class="flex-1"><div class="font-extrabold text-sm">पंजीकरण प्रपत्र (Registration Form 2026–27)</div><span class="text-[11px] font-bold text-blue-600">PDF डाउनलोड करें</span></div>
+              <span class="font-black text-lg text-saffron-500">↓</span>
+            </a>
+            <a href="https://drive.google.com/uc?export=download&id=18ovB0HXtu9zp6m_yQlR8qLZaxo2V0_e8" target="_blank" rel="noopener" class="p-4 flex items-center gap-3.5 hover:bg-saffron-500/5 transition">
+              <span class="text-2xl">📥</span>
+              <div class="flex-1"><div class="font-extrabold text-sm">नामांकन प्रपत्र (रिक्त / Blank Admission Form)</div><span class="text-[11px] font-bold text-blue-600">आधिकारिक रिक्त प्रपत्र PDF</span></div>
+              <span class="font-black text-lg text-saffron-500">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- कक्षा 10वीं -->
+        <div class="t-surface border border-t-4 border-t-emerald-600 rounded-3xl overflow-hidden">
+          <div class="px-5 py-3.5 bg-emerald-500/10 text-emerald-700 font-extrabold text-sm">📋 कक्षा 10वीं के प्रपत्र</div>
+          <div class="divide-y t-border">
+            <a href="https://drive.google.com/uc?export=download&id=1opCJJx8e1v8eiLkakPpi-boCk4_YIBIY" target="_blank" rel="noopener" class="p-4 flex items-center gap-3.5 hover:bg-saffron-500/5 transition">
+              <span class="text-2xl">📢</span>
+              <div class="flex-1"><div class="font-extrabold text-sm">परीक्षा प्रपत्र विज्ञप्ति (2027)</div><span class="text-[11px] font-bold text-emerald-600">PDF डाउनलोड करें</span></div>
+              <span class="font-black text-lg text-saffron-500">↓</span>
+            </a>
+            <a href="https://drive.google.com/uc?export=download&id=1L_B5TrWOh_VCeqYkLJFecjiDVU6X__zj" target="_blank" rel="noopener" class="p-4 flex items-center gap-3.5 hover:bg-saffron-500/5 transition">
+              <span class="text-2xl">📝</span>
+              <div class="flex-1"><div class="font-extrabold text-sm">परीक्षा प्रपत्र Ex (2026–27)</div><span class="text-[11px] font-bold text-emerald-600">PDF डाउनलोड करें</span></div>
+              <span class="font-black text-lg text-saffron-500">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- कक्षा 11वीं -->
+        <div class="t-surface border border-t-4 border-t-pink-600 rounded-3xl overflow-hidden">
+          <div class="px-5 py-3.5 bg-pink-500/10 text-pink-700 font-extrabold text-sm">🏛️ कक्षा 11वीं के प्रपत्र</div>
+          <div class="divide-y t-border">
+            <a href="https://drive.google.com/uc?export=download&id=1Zvbr2v6P4O8pEadCqG9Ec3nZlVWWchl0" target="_blank" rel="noopener" class="p-4 flex items-center gap-3.5 hover:bg-saffron-500/5 transition">
+              <span class="text-2xl">📢</span>
+              <div class="flex-1"><div class="font-extrabold text-sm">पंजीकरण विज्ञप्ति (2026–2028)</div><span class="text-[11px] font-bold text-pink-600">PDF डाउनलोड करें</span></div>
+              <span class="font-black text-lg text-saffron-500">↓</span>
+            </a>
+            <a href="https://drive.google.com/uc?export=download&id=1RQs9od8JbYXbjd1B1J3eAGzX_LFv_1Rf" target="_blank" rel="noopener" class="p-4 flex items-center gap-3.5 hover:bg-saffron-500/5 transition">
+              <span class="text-2xl">📝</span>
+              <div class="flex-1"><div class="font-extrabold text-sm">पंजीकरण प्रपत्र (कला / वाणिज्य - स्वतंत्र छात्र)</div><span class="text-[11px] font-bold text-pink-600">PDF डाउनलोड करें</span></div>
+              <span class="font-black text-lg text-saffron-500">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- कक्षा 12वीं संकाय प्रपत्र -->
+        <div class="t-surface border border-t-4 border-t-purple-600 rounded-3xl overflow-hidden">
+          <div class="px-5 py-3.5 bg-purple-500/10 text-purple-700 font-extrabold text-sm">🎖️ कक्षा 12वीं संकायवार परीक्षा प्रपत्र</div>
+          <div class="divide-y t-border">
+            <a href="https://drive.google.com/uc?export=download&id=1Vim43NcgCG5VskTTRjm2pBuLSIVj6YBA" target="_blank" rel="noopener" class="p-3.5 flex items-center gap-3 hover:bg-saffron-500/5 transition">
+              <span class="text-xl">📢</span><span class="flex-1 font-extrabold text-sm">परीक्षा प्रपत्र विज्ञप्ति (2027)</span><span class="font-black text-saffron-500">↓</span>
+            </a>
+            <a href="https://drive.google.com/uc?export=download&id=1NMB9Sgp7n4Diwy74gTQSeNPP7xcELRy2" target="_blank" rel="noopener" class="p-3.5 flex items-center gap-3 hover:bg-saffron-500/5 transition">
+              <span class="text-xl">🔬</span><span class="flex-1 font-extrabold text-sm">विज्ञान संकाय परीक्षा प्रपत्र (Science)</span><span class="font-black text-saffron-500">↓</span>
+            </a>
+            <a href="https://drive.google.com/uc?export=download&id=1dHmeG-FDImtuy2FiL0VdVZ2WRAjaNe9O" target="_blank" rel="noopener" class="p-3.5 flex items-center gap-3 hover:bg-saffron-500/5 transition">
+              <span class="text-xl">🎨</span><span class="flex-1 font-extrabold text-sm">कला संकाय परीक्षा प्रपत्र (Arts)</span><span class="font-black text-saffron-500">↓</span>
+            </a>
+            <a href="https://drive.google.com/uc?export=download&id=1WauU_zlVibTAgvJeQ2ELXAvRg2MzzIW4" target="_blank" rel="noopener" class="p-3.5 flex items-center gap-3 hover:bg-saffron-500/5 transition">
+              <span class="text-xl">📊</span><span class="flex-1 font-extrabold text-sm">वाणिज्य संकाय परीक्षा प्रपत्र (Commerce)</span><span class="font-black text-saffron-500">↓</span>
+            </a>
+            <a href="https://drive.google.com/uc?export=download&id=1t8gxQlE_ayBkHzgSGfsPwUDqtaOIM_4N" target="_blank" rel="noopener" class="p-3.5 flex items-center gap-3 hover:bg-saffron-500/5 transition">
+              <span class="text-xl">🛠️</span><span class="flex-1 font-extrabold text-sm">व्यावसायिक संकाय परीक्षा प्रपत्र (Vocational)</span><span class="font-black text-saffron-500">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- विशेष रूप से हाइलाइट किया गया बोनाफाइड पोर्टल एवं प्रशासनिक प्रपत्र -->
+        <div class="md:col-span-2 t-surface border border-t-4 border-t-amber-500 rounded-3xl overflow-hidden">
+          <div class="px-5 py-3.5 bg-amber-500/10 text-amber-700 font-extrabold text-sm">🏛️ छात्र प्रमाण पत्र एवं विद्यालय प्रशासन</div>
+          <div class="p-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- विशेष हाइलाइट: बोनाफाइड प्रमाण पत्र पोर्टल -->
+            <a href="https://ashish9singh.github.io/bseb/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-gradient-to-br from-amber-100 to-yellow-100 border-2 border-amber-500 text-amber-950 flex items-center gap-3.5 shadow-md hover:-translate-y-0.5 transition">
+              <div class="w-12 h-12 rounded-xl bg-amber-400 flex items-center justify-center text-2xl shrink-0">🎓</div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-black text-base">बोनाफाइड प्रमाण पत्र बनाएं</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-800 text-white text-[10px] font-extrabold">ऑनलाइन पोर्टल</span>
+                </div>
+                <p class="text-xs font-bold text-amber-900 mt-0.5">तत्काल ऑनलाइन निर्गमन एवं तुरंत PDF डाउनलोड</p>
+              </div>
+              <span class="text-xl font-black text-amber-800">➔</span>
+            </a>
+
+            <a href="https://drive.google.com/uc?export=download&id=1c7ZzhclOrnttfhn6LqQnY-vGSRZqmnRY" target="_blank" rel="noopener" class="t-subtle border rounded-2xl p-4 flex items-center gap-3 hover:border-saffron-500 transition">
+              <span class="text-2xl">📋</span>
+              <div class="flex-1"><div class="font-extrabold text-sm">प्रपत्र SO2: नया पंजीकरण</div><span class="t-text-muted text-xs font-medium">नए छात्रों के पंजीकरण हेतु PDF</span></div>
+              <span class="font-black text-saffron-500">↓</span>
+            </a>
+
+            <a href="https://drive.google.com/uc?export=download&id=1-GKIPn32AE283OEGr6UsQ4INFJxkKETX" target="_blank" rel="noopener" class="t-subtle border rounded-2xl p-4 flex items-center gap-3 hover:border-saffron-500 transition">
+              <span class="text-2xl">🔄</span>
+              <div class="flex-1"><div class="font-extrabold text-sm">प्रपत्र SO3: अभिलेख अद्यतन</div><span class="t-text-muted text-xs font-medium">छात्र विवरण सुधार हेतु PDF</span></div>
+              <span class="font-black text-saffron-500">↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ***********************************************************************
+         पृष्ठ 12: डाउनलोड -> APAAR आईडी पोर्टल (#apaar)
+    ************************************************************************ -->
+    <div id="view-apaar" class="page-view max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="t-surface border rounded-3xl p-6 sm:p-10 space-y-6">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-600 flex items-center justify-center text-2xl"><i class="ph ph-identification-card"></i></div>
+          <div>
+            <span class="text-xs font-extrabold text-sky-600">ऑटोमेटेड परमानेंट एकेडमिक अकाउंट रजिस्ट्री</span>
+            <h2 class="text-2xl sm:text-3xl font-black">APAAR आईडी खोज एवं सत्यापन पोर्टल</h2>
+          </div>
+        </div>
+        <p class="t-text-sec text-sm leading-relaxed font-medium">
+          राष्ट्रीय शिक्षा नीति (NEP 2020) के अंतर्गत प्रत्येक विद्यार्थी को 12-अंकीय <strong>APAAR आईडी (एक राष्ट्र, एक छात्र पहचान पत्र)</strong> प्रदान की जा रही है, जो आपके अंकपत्र, स्थानांतरण प्रमाण पत्र एवं शैक्षणिक उपलब्धियों को डिजिलॉकर (DigiLocker) से सुरक्षित रूप से जोड़ती है। अपनी पंजीकृत APAAR आईडी खोजने के लिए नीचे दिए गए पोर्टल का उपयोग करें:
+        </p>
+        <div class="p-5 rounded-2xl t-subtle border space-y-2 text-xs sm:text-sm font-bold">
+          <p>• आवश्यक विवरण: विद्यालय अभिलेख के अनुसार विद्यार्थी का पूरा नाम, कक्षा एवं जन्म तिथि।</p>
+          <p>• यदि आपकी APAAR आईडी अभी तक जनरेट नहीं हुई है, तो अभिभावक सहमति पत्र भरकर अपने वर्ग शिक्षक को जमा करें।</p>
+        </div>
+        <a href="https://script.google.com/macros/s/AKfycbwBgDlMWpbThHqSBKw-tmp9B16S9qonrNb-y3Vd_r-Bo6N6deD9ckwD5So6-S1T-IEP/exec" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white font-extrabold text-sm shadow-lg transition">
+          <i class="ph ph-magnifying-glass text-lg"></i> अपनी APAAR आईडी खोजें →
+        </a>
+      </div>
+    </div>
+
+    <!-- ***********************************************************************
+         पृष्ठ 13: डाउनलोड -> Filo ऐप पोर्टल (#filo)
+    ************************************************************************ -->
+    <div id="view-filo" class="page-view max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="t-surface border rounded-3xl p-6 sm:p-10 space-y-6">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center text-2xl"><i class="ph ph-device-mobile"></i></div>
+          <div>
+            <span class="text-xs font-extrabold text-emerald-600">डिजिटल एवं AI स्मार्ट शिक्षा पहल</span>
+            <h2 class="text-2xl sm:text-3xl font-black">Filo ऐप छात्र अध्ययन सहायता पोर्टल</h2>
+          </div>
+        </div>
+        <p class="t-text-sec text-sm leading-relaxed font-medium">
+          सरस्वती विद्या निकेतन / राजकीयकृत उच्च विद्यालय वीर ओइयारा के कक्षा 9वीं से 12वीं के विद्यार्थियों को डिजिटल एवं आर्टिफिशियल इंटेलिजेंस (AI) आधारित शिक्षा से जोड़ने हेतु <strong>Filo ऐप</strong> मात्र 60 सेकंड में लाइव विशेषज्ञ शिक्षकों से जुड़कर गृहकार्य एवं बिहार बोर्ड परीक्षा की शंकाओं का त्वरित समाधान प्रदान करता है।
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-extrabold">
+          <div class="t-subtle border rounded-2xl p-4">⚡ 60 सेकंड में लाइव 1-से-1 शंका समाधान</div>
+          <div class="t-subtle border rounded-2xl p-4">📐 गणित, विज्ञान, अंग्रेजी एवं बोर्ड परीक्षा तैयारी</div>
+          <div class="t-subtle border rounded-2xl p-4">🤖 AI-सहायता प्राप्त स्मार्ट अध्ययन सहयोग</div>
+        </div>
+        <a href="https://script.google.com/macros/s/AKfycbx2KTS5nD3ZwNTVSJon7-YNguJlYHYsPzhJSGjJh6Rf8ZzAdUeVnFrssixdv71u3JUwjQ/exec" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-extrabold text-sm shadow-lg transition">
+          <i class="ph ph-rocket-launch text-lg"></i> Filo ऐप छात्र पोर्टल खोलें →
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =========================================================================
+       5. थीम-आधारित फुटर (लाइट एवं डार्क थीम समर्थित)
+  ========================================================================== -->
+  <footer class="t-footer border-t mt-12 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+
+        <!-- विद्यालय प्रतीक चिन्ह एवं परिचय -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="brand-logo-box scale-90">
+              <div class="brand-logo-inner">
+                <div class="emblem-diya-group"><div class="diya-flame"></div><div class="diya-bowl"></div></div>
+                <div class="emblem-book"><div class="book-page-left"></div><div class="book-page-right"></div><div class="book-spine"></div></div>
+                <div class="emblem-lotus"><div class="lotus-petal-outer-l"></div><div class="lotus-petal-inner-l"></div><div class="lotus-petal-center"></div><div class="lotus-petal-inner-r"></div><div class="lotus-petal-outer-r"></div><div class="lotus-base-leaf"></div></div>
+              </div>
+            </div>
+            <div>
+              <h3 class="font-black text-base sm:text-lg">सरस्वती विद्या निकेतन, धनरुआ</h3>
+              <p class="t-footer-muted text-xs font-bold">वीर ओइयारा, धनरुआ, पटना (बिहार) — 804451</p>
+            </div>
+          </div>
+          <p class="t-footer-muted text-xs leading-relaxed font-medium">
+            स्थापना 1942 • बिहार विद्यालय परीक्षा समिति (BSEB) से संबद्ध • माध्यमिक कोड: 71109 | उच्च माध्यमिक कोड: 17194 | यू-डाइस: 10281301505
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="https://whatsapp.com/channel/0029Vb6pCEc72WU4Pax9CM35" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 transition flex items-center gap-1.5">
+              <i class="ph ph-whatsapp-logo"></i> आधिकारिक व्हाट्सएप चैनल
+            </a>
+            <a href="mailto:hsveer1942@gmail.com" class="t-surface border px-3.5 py-2 rounded-xl text-xs font-extrabold hover:border-saffron-500 transition flex items-center gap-1.5">
+              <i class="ph ph-envelope-simple text-saffron-500"></i> hsveer1942@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <!-- शैक्षिक त्वरित लिंक -->
+        <div class="md:col-span-3 space-y-2">
+          <h4 class="font-black text-xs text-saffron-500">शैक्षिक अनुभाग</h4>
+          <ul class="space-y-1.5 text-xs font-bold t-footer-muted">
+            <li><button onclick="navigateTo('admission')" class="hover:text-saffron-500 transition">नामांकन प्रक्रिया</button></li>
+            <li><button onclick="navigateTo('timetable')" class="hover:text-saffron-500 transition">परीक्षा समय-सारणी</button></li>
+            <li><button onclick="navigateTo('result')" class="hover:text-saffron-500 transition">परीक्षा परिणाम पोर्टल</button></li>
+            <li><button onclick="navigateTo('portal')" class="hover:text-saffron-500 transition">वेब पोर्टल हब</button></li>
+            <li><button onclick="navigateTo('syllabus')" class="hover:text-saffron-500 transition">पाठ्यक्रम (Syllabus)</button></li>
+            <li><button onclick="navigateTo('calendar')" class="hover:text-saffron-500 transition">शैक्षणिक कैलेंडर (2026)</button></li>
+          </ul>
+        </div>
+
+        <!-- डाउनलोड एवं परिसर लिंक -->
+        <div class="md:col-span-4 space-y-2">
+          <h4 class="font-black text-xs text-saffron-500">डाउनलोड एवं परिसर</h4>
+          <ul class="space-y-1.5 text-xs font-bold t-footer-muted">
+            <li><button onclick="navigateTo('forms')" class="hover:text-saffron-500 transition">प्रपत्र एवं बोनाफाइड प्रमाण पत्र</button></li>
+            <li><button onclick="navigateTo('apaar')" class="hover:text-saffron-500 transition">APAAR आईडी पोर्टल</button></li>
+            <li><button onclick="navigateTo('filo')" class="hover:text-saffron-500 transition">Filo ऐप अध्ययन सहायता</button></li>
+            <li><button onclick="navigateTo('legacy')" class="hover:text-saffron-500 transition">विद्यालय की विरासत एवं 24 शिक्षक सूची</button></li>
+            <li><button onclick="navigateTo('ncc')" class="hover:text-saffron-500 transition">एनसीसी (11 BHR बटालियन)</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-5 border-t t-border flex flex-col sm:flex-row items-center justify-between gap-2 text-xs t-footer-muted text-center sm:text-left font-medium">
+        <p>© 2026 सरस्वती विद्या निकेतन / राजकीयकृत उच्च विद्यालय वीर ओइयारा, धनरुआ। सर्वाधिकार सुरक्षित।</p>
+        <p>
+          <span>डिज़ाइन एवं विकास:</span>
+          <a href="mailto:Ashishkumarsingh9@gmail.com" class="font-extrabold text-saffron-500 hover:underline">Mr. Ashish</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       6. मोडल: वर्ग शिक्षक खोजक परिणाम मोडल
+  ========================================================================== -->
+  <div id="teacherModalOverlay" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeTeacherModal()">
+    <div class="t-surface border rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl">
+      <div class="h-16 bg-gradient-to-r from-saffron-500 via-amber-500 to-indigo-600 flex items-center justify-end px-4">
+        <button onclick="closeTeacherModal()" class="w-8 h-8 rounded-full bg-black/25 text-white font-bold flex items-center justify-center hover:bg-black/40" aria-label="मोडल बंद करें">✕</button>
+      </div>
+      <div class="p-6 text-center space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-saffron-500/15 text-saffron-600 text-[11px] font-extrabold">
+          निर्धारित वर्ग शिक्षक (Class Teacher)
+        </span>
+        <h3 id="modalTeacherName" class="text-xl font-black tracking-tight">--</h3>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl p-2.5 bg-sky-500/10 border border-sky-500/20">
+            <span class="text-[10px] font-bold text-sky-600 block">कक्षा</span>
+            <strong id="modalMetaClass" class="text-sm">--</strong>
+          </div>
+          <div class="rounded-xl p-2.5 bg-emerald-500/10 border border-emerald-500/20">
+            <span class="text-[10px] font-bold text-emerald-600 block">सेक्शन</span>
+            <strong id="modalMetaSection" class="text-sm">--</strong>
+          </div>
+          <div class="rounded-xl p-2.5 bg-amber-500/10 border border-amber-500/20">
+            <span class="text-[10px] font-bold text-amber-600 block">संकाय</span>
+            <strong id="modalMetaStream" class="text-xs truncate block">--</strong>
+          </div>
+        </div>
+        <button onclick="closeTeacherModal()" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-saffron-500 text-white font-extrabold text-xs transition">
+          बंद करें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       7. मॉड्यूलर जावास्क्रिप्ट इंजन (आसान भविष्य संपादन हेतु व्यवस्थित)
+  ========================================================================== -->
+  <script>
+    /* =========================================================================
+       7A. लाइव गूगल शीट्स कॉन्फ़िगरेशन (अपनी प्रकाशित CSV लिंक यहाँ पेस्ट करें)
+       लिंक प्राप्त करने की विधि: Google Sheet -> File -> Share -> Publish to Web -> CSV
+    ========================================================================= */
+    const GOOGLE_SHEETS_CONFIG = {
+      NOTICES_CSV_URL: "", // सूचनाओं (Notices) की प्रकाशित गूगल शीट CSV लिंक यहाँ पेस्ट करें
+      RESULTS_CSV_URL: ""  // परीक्षा परिणाम (Results) की प्रकाशित गूगल शीट CSV लिंक यहाँ पेस्ट करें
+    };
+
+    /* =========================================================================
+       7B. संपूर्ण शिक्षक निर्देशिका (सभी 24 वर्ग शिक्षक)
+    ========================================================================= */
+    const facultyData = [
+      { sl: 1,  class: "XI",  stream: "SCIENCE", streamHi: "विज्ञान (Science)", section: "A",     teacher: "MD. MUSTAK ANSARI" },
+      { sl: 2,  class: "XI",  stream: "SCIENCE", streamHi: "विज्ञान (Science)", section: "B",     teacher: "SANJAY KUMAR PRAJAPATI" },
+      { sl: 3,  class: "XI",  stream: "SCIENCE", streamHi: "विज्ञान (Science)", section: "C",     teacher: "PAPPU KUMAR DHARI" },
+      { sl: 4,  class: "XI",  stream: "SCIENCE", streamHi: "विज्ञान (Science)", section: "D&E",   teacher: "NUSRAT JAHAN" },
+      { sl: 5,  class: "XI",  stream: "ARTS",    streamHi: "कला (Arts)",        section: "Boys",  teacher: "SANDIP KUMAR PANDIT" },
+      { sl: 6,  class: "XI",  stream: "ARTS",    streamHi: "कला (Arts)",        section: "Girls", teacher: "PRITY KUMARI" },
+      { sl: 7,  class: "XII", stream: "SCIENCE", streamHi: "विज्ञान (Science)", section: "A",     teacher: "ANITA KUMARI" },
+      { sl: 8,  class: "XII", stream: "SCIENCE", streamHi: "विज्ञान (Science)", section: "B",     teacher: "MD. MINHAJUDDIN ANSARI" },
+      { sl: 9,  class: "XII", stream: "SCIENCE", streamHi: "विज्ञान (Science)", section: "C",     teacher: "USHA KIRAN" },
+      { sl: 10, class: "XII", stream: "SCIENCE", streamHi: "विज्ञान (Science)", section: "D&E",   teacher: "TRIPTI GUPTA" },
+      { sl: 11, class: "XII", stream: "ARTS",    streamHi: "कला (Arts)",        section: "Boys",  teacher: "SANJEEV KUMAR" },
+      { sl: 12, class: "XII", stream: "ARTS",    streamHi: "कला (Arts)",        section: "Girls", teacher: "PRIYANKA KUMARI" },
+      { sl: 13, class: "X",   stream: "General", streamHi: "सामान्य (General)", section: "A",     teacher: "PRITHVI RAJ CHAUHAN" },
+      { sl: 14, class: "X",   stream: "General", streamHi: "सामान्य (General)", section: "B",     teacher: "KUMARI PRIYANKA" },
+      { sl: 15, class: "X",   stream: "General", streamHi: "सामान्य (General)", section: "C",     teacher: "AFTAB AHMED" },
+      { sl: 16, class: "X",   stream: "General", streamHi: "सामान्य (General)", section: "D",     teacher: "KAVITA KUMARI" },
+      { sl: 17, class: "X",   stream: "General", streamHi: "सामान्य (General)", section: "E",     teacher: "SURAJ KUMAR" },
+      { sl: 18, class: "IX",  stream: "General", streamHi: "सामान्य (General)", section: "A",     teacher: "ROHIT KUMAR" },
+      { sl: 19, class: "IX",  stream: "General", streamHi: "सामान्य (General)", section: "B",     teacher: "NIDHI RANI" },
+      { sl: 20, class: "IX",  stream: "General", streamHi: "सामान्य (General)", section: "C",     teacher: "RAVI KUMAR" },
+      { sl: 21, class: "IX",  stream: "General", streamHi: "सामान्य (General)", section: "D",     teacher: "ANUPRIYA KUMARI" },
+      { sl: 22, class: "IX",  stream: "General", streamHi: "सामान्य (General)", section: "E",     teacher: "ABHA KUMARI" },
+      { sl: 23, class: "IX",  stream: "General", streamHi: "सामान्य (General)", section: "F",     teacher: "SWETA BHARTI" },
+      { sl: 24, class: "IX",  stream: "General", streamHi: "सामान्य (General)", section: "Model", teacher: "MADHURI KUMARI" }
+    ];
+
+    /* =========================================================================
+       7C. सूचना पट्ट डेटाबेस (आधिकारिक 6 सूचनाएं + गूगल शीट सिंक)
+    ========================================================================= */
+    let noticesData = [
+      {
+        id: "notice-6",
+        category: "exam",
+        badge: "परीक्षा",
+        title: "कक्षा 9वीं एवं 11वीं के पंजीकरण (Registration) के संबंध में",
+        date: "7 सितम्बर 2026",
+        body: "कक्षा 9वीं एवं 11वीं के सभी छात्र-छात्राओं को सूचित किया जाता है कि बोर्ड परीक्षा हेतु आपका पंजीकरण (Registration) प्रारंभ हो चुका है।\nइसके लिए सभी विद्यार्थी अपने संबंधित वर्ग शिक्षक (Class Teacher) से संपर्क कर आवश्यक प्रक्रिया पूरी करें तथा पंजीकरण प्रपत्र प्राप्त करें। अंतिम तिथि का इंतजार न करें।\n\nआज्ञा से,\nप्राचार्य / विद्यालय प्रशासन"
+      },
+      {
+        id: "notice-5",
+        category: "exam",
+        badge: "परीक्षा",
+        title: "कक्षा 10वीं एवं 12वीं की परीक्षा प्रपत्र भरने के संबंध में",
+        date: "3 सितम्बर 2026",
+        body: "कक्षा 10वीं एवं 12वीं के सभी छात्र-छात्राओं को सूचित किया जाता है कि उन्हें अपना परीक्षा प्रपत्र (Examination Form) यथाशीघ्र भरना है। सभी विद्यार्थी अपने संबंधित वर्ग शिक्षक से संपर्क कर दिनांक 10 सितम्बर 2026 तक अनिवार्य रूप से परीक्षा प्रपत्र भरना सुनिश्चित करें।\n\nआज्ञा से,\nप्राचार्य"
+      },
+      {
+        id: "notice-4",
+        category: "exam",
+        badge: "परीक्षा",
+        title: "कक्षा 11वीं की इंटरमीडिएट त्रैमासिक परीक्षा के संबंध में",
+        date: "5 अगस्त 2026",
+        body: "एतद्द्वारा कक्षा 11वीं के सभी छात्र-छात्राओं को सूचित किया जाता है कि उनकी इंटरमीडिएट त्रैमासिक परीक्षा (सैद्धांतिक), 2026 का आयोजन सितम्बर 2026 में निर्धारित कार्यक्रम के अनुसार किया जाएगा। विस्तृत जानकारी हेतु अपने वर्ग शिक्षक से संपर्क करें।\n\nआज्ञा से,\nपरीक्षा नियंत्रक / प्राचार्य"
+      },
+      {
+        id: "notice-3",
+        category: "general",
+        badge: "सामान्य",
+        title: "चेहल्लुम के अवसर पर विद्यालय में अवकाश सूचना",
+        date: "1 अगस्त 2026",
+        body: "सभी विद्यार्थियों, अभिभावकों, शिक्षकों एवं कर्मचारियों को सूचित किया जाता है कि 'चेहल्लुम' के अवसर पर विद्यालय पूर्ण रूप से बंद रहेगा। अगले कार्यदिवस से विद्यालय की सभी कक्षाएं अपने पूर्व निर्धारित समय के अनुसार सुचारू रूप से चलेंगी।\n\nआज्ञा से,\nप्रधानाचार्य"
+      },
+      {
+        id: "notice-2",
+        category: "urgent",
+        badge: "आवश्यक",
+        title: "कक्षा 10वीं एवं 12वीं के घोषणा पत्र (Declaration Form) के संबंध में",
+        date: "24 जुलाई 2026",
+        body: "प्रिय कक्षा 10वीं एवं 12वीं के सभी छात्र-छात्राओं, सूचित किया जाता है कि आपका घोषणा पत्र (Declaration Form) विद्यालय में आपके कक्षा शिक्षक/शिक्षिका के पास उपलब्ध है। सभी छात्र-छात्राएँ समय पर घोषणा पत्र प्राप्त कर एवं भरकर जमा करना सुनिश्चित करें।\n– विद्यालय प्रशासन"
+      },
+      {
+        id: "notice-1",
+        category: "general",
+        badge: "सामान्य",
+        title: "हमारे आधिकारिक व्हाट्सएप चैनल से जुड़ें",
+        date: "15 जुलाई 2026",
+        body: "अवकाश, परीक्षा समय-सारणी, परीक्षा परिणाम और विद्यालय की सभी महत्वपूर्ण सूचनाओं की त्वरित जानकारी सीधे अपने मोबाइल पर प्राप्त करने के लिए हमारे आधिकारिक व्हाट्सएप चैनल को फॉलो करें।",
+        actionUrl: "https://whatsapp.com/channel/0029Vb6pCEc72WU4Pax9CM35",
+        actionLabel: "चैनल से जुड़ें"
+      }
+    ];
+
+    /* =========================================================================
+       7D. छात्र परीक्षा परिणाम डेटाबेस (गूगल शीट से जुड़ने योग्य)
+    ========================================================================= */
+    let studentResultsData = [
+      {
+        nameHindi: "आरव शर्मा",
+        nameEnglish: "AARAV SHARMA",
+        verificationCode: "1001",
+        rollNo: "05",
+        classNameHindi: "कक्षा 9वीं (सेक्शन - A)",
+        fatherNameHindi: "श्री मोहन शर्मा",
+        dob: "12-04-2011",
+        eskId: "ESK98765432",
+        penNumber: "PEN12345678",
+        marks: { hindi: 88, maths: 95, science: 91, social_science: 84, sanskrit: 89, english: 78 }
+      },
+      {
+        nameHindi: "प्रिया पटेल",
+        nameEnglish: "PRIYA PATEL",
+        verificationCode: "1002",
+        rollNo: "12",
+        classNameHindi: "कक्षा 10वीं (सेक्शन - B)",
+        fatherNameHindi: "श्री राजेश पटेल",
+        dob: "25-08-2010",
+        eskId: "ESK98765499",
+        penNumber: "PEN12345699",
+        marks: { hindi: 92, maths: 76, science: 85, social_science: 90, sanskrit: 94, english: 88 }
+      }
+    ];
+
+    /* =========================================================================
+       7E. वेब पोर्टल हब एवं BSEB पाठ्यक्रम डेटा
+    ========================================================================= */
+    const webPortalGroups = [
+      {
+        groupTitle: "विद्यालय एवं छात्र डिजिटल सेवाएं",
+        items: [
+          { name: "बोनाफाइड प्रमाण पत्र पोर्टल", desc: "तत्काल ऑनलाइन बोनाफाइड प्रमाण पत्र निर्गमन एवं PDF डाउनलोड", url: "https://ashish9singh.github.io/bseb/", icon: "ph-certificate", color: "text-amber-600" },
+          { name: "APAAR आईडी खोज पोर्टल", desc: "12-अंकीय एक राष्ट्र एक छात्र पहचान पत्र खोज एवं सत्यापन", url: "https://script.google.com/macros/s/AKfycbwBgDlMWpbThHqSBKw-tmp9B16S9qonrNb-y3Vd_r-Bo6N6deD9ckwD5So6-S1T-IEP/exec", icon: "ph-identification-card", color: "text-sky-600" },
+          { name: "Filo ऐप छात्र सहायता पोर्टल", desc: "60 सेकंड में लाइव विशेषज्ञ शिक्षक व AI अध्ययन सहायता", url: "https://script.google.com/macros/s/AKfycbx2KTS5nD3ZwNTVSJon7-YNguJlYHYsPzhJSGjJh6Rf8ZzAdUeVnFrssixdv71u3JUwjQ/exec", icon: "ph-device-mobile", color: "text-emerald-600" },
+          { name: "ऑनलाइन नामांकन आवेदन पोर्टल", desc: "सरस्वती विद्या निकेतन / वीर ओइयारा ऑनलाइन प्रवेश आवेदन", url: "https://script.google.com/macros/s/AKfycbxWiRSEJ3GYQxPRqf_Ca-E2i36vOgaYuS_9zLR3HJcKxAYiAk5KTZmbdkNNI5_VHLW2/exec", icon: "ph-user-plus", color: "text-indigo-600" }
+        ]
+      },
+      {
+        groupTitle: "बिहार बोर्ड एवं बिहार सरकार शिक्षा पोर्टल",
+        items: [
+          { name: "ई-शिक्षाकोश (e-Shikshakosh)", desc: "बिहार शिक्षा विभाग छात्र एवं शिक्षक उपस्थिति व अभिलेख पोर्टल", url: "https://eshikshakosh.bihar.gov.in/", icon: "ph-database", color: "text-emerald-600" },
+          { name: "बिहार विद्यालय परीक्षा समिति (BSEB)", desc: "बिहार बोर्ड पटना की आधिकारिक वेबसाइट", url: "http://biharboardonline.bihar.gov.in/", icon: "ph-bank", color: "text-rose-600" },
+          { name: "OFSS बिहार (कक्षा 11वीं नामांकन)", desc: "इंटरमीडिएट कक्षा 11वीं ऑनलाइन नामांकन पोर्टल", url: "https://www.ofssbihar.net/", icon: "ph-graduation-cap", color: "text-blue-600" },
+          { name: "मेधासॉफ्ट बिहार (छात्रवृत्ति / DBT)", desc: "साइकिल, पोशाक, छात्रवृत्ति एवं प्रोत्साहन योजना लाभार्थी पोर्टल", url: "https://medhasoft.bihar.gov.in/", icon: "ph-currency-inr", color: "text-amber-600" },
+          { name: "e-LOTS डिजिटल पुस्तकालय (SCERT)", desc: "कक्षा 1 से 12 तक बिहार बोर्ड की ई-पुस्तकें एवं डिजिटल सामग्री", url: "https://bsebbihar.com/", icon: "ph-books", color: "text-purple-600" },
+          { name: "राष्ट्रीय छात्रवृत्ति पोर्टल (NSP)", desc: "केंद्र एवं राज्य सरकार की छात्रवृत्ति आवेदन वेबसाइट", url: "https://scholarships.gov.in/", icon: "ph-medal", color: "text-cyan-600" }
+        ]
+      }
+    ];
+
+    const syllabusDatabase = [
+      { stream: "9-10", code: "101 / 106", subject: "हिन्दी (मातृभाषा / द्वितीय भाषा)", marks: "100 सैद्धांतिक", units: "गोधूलि भाग 1 व 2 (गद्य एवं काव्य खंड), वर्णिका पूरक पाठ्यपुस्तक तथा हिन्दी व्याकरण" },
+      { stream: "9-10", code: "105", subject: "संस्कृत (द्वितीय भारतीय भाषा)", marks: "100 सैद्धांतिक", units: "पीयूषम् भाग 1 व 2, अनुवाद, पत्र-लेखन, अपठित गद्यांश तथा संस्कृत व्याकरण" },
+      { stream: "9-10", code: "110", subject: "गणित (Mathematics)", marks: "100 सैद्धांतिक", units: "संख्या पद्धति, बीजगणित, निर्देशांक ज्यामिति, ज्यामिति, त्रिकोणमिति, क्षेत्रमिति एवं सांख्यिकी" },
+      { stream: "9-10", code: "112", subject: "विज्ञान (Science)", marks: "80 सैद्धांतिक + 20 प्रायोगिक", units: "भौतिकी (प्रकाश, विद्युत, चुंबकत्व), रसायनशास्त्र (अम्ल-क्षार, धातु, कार्बन), जीवविज्ञान (जैव प्रक्रम, आनुवंशिकता)" },
+      { stream: "9-10", code: "111", subject: "सामाजिक विज्ञान (Social Science)", marks: "80 सैद्धांतिक + 20 आंतरिक", units: "इतिहास, भूगोल, राजनीति विज्ञान, अर्थशास्त्र एवं आपदा प्रबंधन" },
+      { stream: "9-10", code: "113", subject: "अंग्रेजी (English - अनिवार्य)", marks: "100 सैद्धांतिक", units: "Panorama Part I & II गद्य एवं पद्य, Reading Comprehension, Grammar एवं रचना" },
+
+      { stream: "11-12-sc", code: "117", subject: "भौतिकी (Physics - I.Sc)", marks: "70 सैद्धांतिक + 30 प्रायोगिक", units: "स्थिरवैद्युतिकी, धारा विद्युत, चुंबकत्व, विद्युतचुंबकीय तरंगें, प्रकाशिकी एवं आधुनिक भौतिकी" },
+      { stream: "11-12-sc", code: "118", subject: "रसायनशास्त्र (Chemistry - I.Sc)", marks: "70 सैद्धांतिक + 30 प्रायोगिक", units: "भौतिक रसायन (विलयन, वैद्युतरसायन), अकार्बनिक रसायन एवं कार्बनिक रसायन" },
+      { stream: "11-12-sc", code: "121", subject: "गणित (Mathematics - I.Sc)", marks: "100 सैद्धांतिक", units: "संबंध एवं फलन, बीजगणित (आव्यूह व सारणिक), कलन (Calculus), सदिश एवं त्रिविमीय ज्यामिति, प्रायिकता" },
+      { stream: "11-12-sc", code: "119", subject: "जीवविज्ञान (Biology - I.Sc)", marks: "70 सैद्धांतिक + 30 प्रायोगिक", units: "जनन, आनुवंशिकी एवं विकास, मानव कल्याण में जीवविज्ञान, जैव प्रौद्योगिकी एवं पारिस्थितिकी" },
+      { stream: "11-12-sc", code: "105 / 106", subject: "अनिवार्य भाषा (अंग्रेजी एवं हिन्दी)", marks: "100 + 100 सैद्धांतिक", units: "Rainbow Part I/II (अंग्रेजी) एवं दिगंत भाग 1/2 (हिन्दी)" },
+
+      { stream: "11-12-art", code: "321", subject: "इतिहास (History - I.A)", marks: "100 सैद्धांतिक", units: "प्राचीन भारतीय इतिहास, मध्यकालीन भारत तथा आधुनिक भारतीय इतिहास एवं स्वतंत्रता संग्राम" },
+      { stream: "11-12-art", code: "322", subject: "राजनीति विज्ञान (Political Science - I.A)", marks: "100 सैद्धांतिक", units: "भारतीय संविधान, समकालीन विश्व राजनीति तथा स्वतंत्र भारत में राजनीति" },
+      { stream: "11-12-art", code: "323", subject: "भूगोल (Geography - I.A)", marks: "70 सैद्धांतिक + 30 प्रायोगिक", units: "भौतिक भूगोल के मूल सिद्धांत, भारत: लोग और अर्थव्यवस्था तथा प्रायोगिक मानचित्र कला" },
+      { stream: "11-12-art", code: "326", subject: "अर्थशास्त्र (Economics - I.A)", marks: "100 सैद्धांतिक", units: "व्यष्टि अर्थशास्त्र एवं समष्टि अर्थशास्त्र का परिचय" },
+      { stream: "11-12-art", code: "324 / 325", subject: "मनोविज्ञान एवं समाजशास्त्र (I.A)", marks: "70/100 सैद्धांतिक", units: "मनोविज्ञान (70 सैद्धांतिक + 30 प्रायोगिक) तथा समाजशास्त्र (100 सैद्धांतिक)" }
+    ];
+
+    /* =========================================================================
+       7F. थीम प्रबंधन (लाइट डिफ़ॉल्ट / डार्क मोड) एवं मल्टी-पेज नेविगेशन
+    ========================================================================= */
+    let currentTheme = localStorage.getItem('svn_theme') || 'light';
+    let activeNoticeCategory = 'all';
+    let activeSyllabusStream = '9-10';
+
+    function applyTheme(theme) {
+      currentTheme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('svn_theme', theme);
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      if (icon) {
+        icon.className = theme === 'dark' ? 'ph ph-sun text-sm text-gold-400' : 'ph ph-moon-stars text-sm text-saffron-500';
+      }
+      if (label) {
+        label.textContent = theme === 'dark' ? 'लाइट मोड' : 'डार्क मोड';
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+    }
+
+    function navigateTo(viewId) {
+      closeAllDesktopDropdowns();
+      closeAllMobileAccordions();
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        history.replaceState(null, '', `#${viewId}`);
+      }
+    }
+
+    /* =========================================================================
+       एक्सक्लूसिव डेस्कटॉप ड्रॉपडाउन एवं मोबाइल अकॉर्डियन प्रबंधन
+    ========================================================================= */
+    function closeAllDesktopDropdowns(exceptDropdown = null) {
+      document.querySelectorAll('.nav-dropdown').forEach(dropdown => {
+        if (dropdown !== exceptDropdown) {
+          dropdown.classList.remove('is-open', 'open');
+          const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    function toggleDesktopDropdown(triggerBtn, event) {
+      if (event) event.stopPropagation();
+      const parentDropdown = triggerBtn.closest('.nav-dropdown');
+      if (!parentDropdown) return;
+
+      const isAlreadyOpen = parentDropdown.classList.contains('is-open');
+      // पहले अन्य सभी खुले ड्रॉपडाउन मेनू तुरंत बंद करें
+      closeAllDesktopDropdowns(parentDropdown);
+
+      if (isAlreadyOpen) {
+        parentDropdown.classList.remove('is-open', 'open');
+        triggerBtn.setAttribute('aria-expanded', 'false');
+      } else {
+        parentDropdown.classList.add('is-open', 'open');
+        triggerBtn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    function closeAllMobileAccordions(exceptPanelId = null) {
+      document.querySelectorAll('.mob-acc-panel').forEach(panel => {
+        if (panel.id !== exceptPanelId) {
+          panel.classList.add('hidden');
+        }
+      });
+      document.querySelectorAll('.mob-acc-btn').forEach(btn => {
+        const panel = btn.nextElementSibling;
+        if (!panel || panel.id !== exceptPanelId) {
+          btn.setAttribute('aria-expanded', 'false');
+          const arrow = btn.querySelector('.mob-acc-arrow');
+          if (arrow) arrow.classList.remove('rotate-180');
+        }
+      });
+    }
+
+    function toggleMobileDrawer(forceState) {
+      const drawer = document.getElementById('mobileDrawer');
+      const icon = document.getElementById('mobileMenuIcon');
+      const shouldShow = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !shouldShow);
+      icon.className = shouldShow ? 'ph ph-x text-xl' : 'ph ph-list text-xl';
+      if (!shouldShow) {
+        closeAllMobileAccordions();
+      }
+    }
+
+    function toggleAccordion(id, btnEl) {
+      const targetPanel = document.getElementById(id);
+      if (!targetPanel) return;
+
+      const isCurrentlyHidden = targetPanel.classList.contains('hidden');
+      // पहले अन्य सभी खुले मोबाइल अकॉर्डियन बंद करें
+      closeAllMobileAccordions(id);
+
+      if (isCurrentlyHidden) {
+        targetPanel.classList.remove('hidden');
+        if (btnEl) {
+          btnEl.setAttribute('aria-expanded', 'true');
+          const arrow = btnEl.querySelector('.mob-acc-arrow');
+          if (arrow) arrow.classList.add('rotate-180');
+        }
+      } else {
+        targetPanel.classList.add('hidden');
+        if (btnEl) {
+          btnEl.setAttribute('aria-expanded', 'false');
+          const arrow = btnEl.querySelector('.mob-acc-arrow');
+          if (arrow) arrow.classList.remove('rotate-180');
+        }
+      }
+    }
+
+    function initNavigationListeners() {
+      // किसी भी ड्रॉपडाउन पर माउस ले जाने पर पहले से क्लिक द्वारा खुले अन्य मेनू बंद करें
+      document.querySelectorAll('.nav-dropdown').forEach(dropdown => {
+        dropdown.addEventListener('mouseenter', () => {
+          closeAllDesktopDropdowns(dropdown);
+        });
+      });
+
+      // मेनू के बाहर कहीं भी क्लिक करने पर सभी खुले डेस्कटॉप ड्रॉपडाउन तुरंत बंद करें
+      document.addEventListener('click', event => {
+        if (!event.target.closest('.nav-dropdown')) {
+          closeAllDesktopDropdowns();
+        }
+      });
+
+      // Escape कुंजी दबाने पर सभी मेनू बंद करें
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          closeAllDesktopDropdowns();
+          closeAllMobileAccordions();
+        }
+      });
+    }
+
+    async function syncLiveGoogleSheets() {
+      try {
+        if (GOOGLE_SHEETS_CONFIG.NOTICES_CSV_URL) {
+          const res = await fetch(GOOGLE_SHEETS_CONFIG.NOTICES_CSV_URL);
+          if (res.ok) {
+            const rows = parseSimpleCsv(await res.text());
+            if (rows.length) {
+              const mapped = rows.map((r, idx) => ({
+                id: `sheet-notice-${idx}`,
+                category: (r.category || 'general').toLowerCase(),
+                badge: r.badge || 'सूचना',
+                title: r.title || 'विद्यालय सूचना',
+                date: r.date || '2026',
+                body: r.body || '',
+                actionUrl: r.actionUrl || '',
+                actionLabel: r.actionLabel || 'खोलें'
+              }));
+              noticesData = [...mapped, ...noticesData];
+              localStorage.setItem('svn_cached_notices', JSON.stringify(noticesData));
+              renderNoticesGrid();
+              const lbl = document.getElementById('notice-sync-label');
+              if (lbl) lbl.textContent = 'लाइव गूगल शीट से जुड़ा हुआ है ✓';
+            }
+          }
+        }
+
+        if (GOOGLE_SHEETS_CONFIG.RESULTS_CSV_URL) {
+          const res = await fetch(GOOGLE_SHEETS_CONFIG.RESULTS_CSV_URL);
+          if (res.ok) {
+            const rows = parseSimpleCsv(await res.text());
+            if (rows.length) {
+              const mappedRes = rows.map(r => ({
+                nameHindi: r.nameHindi || '',
+                nameEnglish: (r.nameEnglish || '').toUpperCase(),
+                verificationCode: String(r.verificationCode || r.last4Aadhaar || '').slice(-4),
+                rollNo: r.rollNo || '--',
+                classNameHindi: r.classNameHindi || '',
+                fatherNameHindi: r.fatherNameHindi || '',
+                dob: r.dob || '--',
+                eskId: r.eskId || '--',
+                penNumber: r.penNumber || '--',
+                marks: {
+                  hindi: Number(r.hindi || 0),
+                  maths: Number(r.maths || 0),
+                  science: Number(r.science || 0),
+                  social_science: Number(r.social_science || 0),
+                  sanskrit: Number(r.sanskrit || 0),
+                  english: Number(r.english || 0)
+                }
+              }));
+              studentResultsData = [...mappedRes, ...studentResultsData];
+              localStorage.setItem('svn_cached_results', JSON.stringify(studentResultsData));
+            }
+          }
+        }
+      } catch (err) {
+        console.warn('ऑफ़लाइन / अंतर्निहित डेटा का उपयोग किया जा रहा है:', err);
+      }
+    }
+
+    function initOfflinePwa() {
+      try {
+        const manifest = {
+          name: "सरस्वती विद्या निकेतन, धनरुआ",
+          short_name: "SVN धनरुआ",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#F8FAFC",
+          theme_color: "#FF6500"
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       7L. सजीव 3D कैनवास पार्टिकल्स एवं कार्ड टिल्ट एनिमेशन
+    ========================================================================= */
+    function init3DHeroCanvas() {
+      const canvas = document.getElementById('hero-3d-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w, h;
+      const isMobile = window.innerWidth < 768;
+      const count = isMobile ? 24 : 46;
+      const nodes = [];
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      for (let i = 0; i < count; i++) {
+        nodes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: (Math.random() - 0.5) * 0.5,
+          r: Math.random() * 2.4 + 1.2
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+        const nodeColor = currentTheme === 'dark' ? '#38BDF8' : '#0284C7';
+        const lineRgb = currentTheme === 'dark' ? '56, 189, 248' : '2, 132, 199';
+
+        for (let i = 0; i < nodes.length; i++) {
+          const p = nodes[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = i % 4 === 0 ? '#FF6500' : nodeColor;
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const q = nodes[j];
+            const dist = Math.hypot(p.x - q.x, p.y - q.y);
+            if (dist < 120) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - dist / 120) * 0.24})`;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    function init3DTiltCards() {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(950px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-3px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    /* =========================================================================
+       7M. विंडो लोड पर सभी मॉड्यूल प्रारंभ करें
+    ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const cachedN = localStorage.getItem('svn_cached_notices');
+        const cachedR = localStorage.getItem('svn_cached_results');
+        if (cachedN) noticesData = JSON.parse(cachedN);
+        if (cachedR) studentResultsData = JSON.parse(cachedR);
+      } catch (e) {}
+
+      applyTheme(currentTheme);
+      initNavigationListeners();
+      renderNoticesGrid();
+      renderDirectoryTable();
+      renderWebPortals();
+      renderSyllabusCards();
+      renderAcademicCalendar();
+      initOfflinePwa();
+      syncLiveGoogleSheets();
+
+      // प्रिंटेबल प्रगति पत्र हेतु लाइव आईपी एड्रेस प्राप्त करें
+      fetch('https://api.ipify.org?format=json')
+        .then(r => r.json())
+        .then(d => { const el = document.getElementById('rcIpAddr'); if (el) el.textContent = d.ip; })
+        .catch(() => { const el = document.getElementById('rcIpAddr'); if (el) el.textContent = '192.168.1.1 (सुरक्षित स्थानीय गेटवे)'; });
+
+      // हैश नेविगेशन संभालें
+      const initialHash = window.location.hash.replace('#', '');
+      if (initialHash && document.getElementById(`view-${initialHash}`)) {
+        navigateTo(initialHash);
+      }
+    });
+
+    window.addEventListener('load', () => {
+      init3DHeroCanvas();
+      init3DTiltCards();
+    });
+  </script>
+</body>
+</html>
