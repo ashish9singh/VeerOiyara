@@ -2084,8 +2084,8 @@
       APAAR_DATA_FALLBACK_CSV_URL: `https://docs.google.com/spreadsheets/d/${SCHOOL_SHEET_ID}/export?format=csv&gid=0`,
       // 'logs' शीट में IP डेटा लिखने हेतु Google Apps Script Web App URL (नीचे अपना /exec URL पेस्ट करें)
       APAAR_LOGS_SCRIPT_URL: "",
-      // सूचना पट्ट 'notice' शीट (gid=204845978)
-      NOTICES_CSV_URL: `https://docs.google.com/spreadsheets/d/${SCHOOL_SHEET_ID}/gviz/tq?tqx=out:csv&gid=204845978`,
+      // सूचना पट्ट 'notice' शीट (gid=204845978 एवं sheet=notice)
+      NOTICES_CSV_URL: `https://docs.google.com/spreadsheets/d/${SCHOOL_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=notice&gid=204845978`,
       NOTICES_FALLBACK_CSV_URL: `https://docs.google.com/spreadsheets/d/${SCHOOL_SHEET_ID}/export?format=csv&gid=204845978`,
       // वैकल्पिक परीक्षा परिणाम शीट CSV लिंक
       RESULTS_CSV_URL: ""
@@ -2388,66 +2388,6 @@
       });
     }
 
-    async function syncLiveGoogleSheets() {
-      try {
-        if (GOOGLE_SHEETS_CONFIG.NOTICES_CSV_URL) {
-          const res = await fetch(GOOGLE_SHEETS_CONFIG.NOTICES_CSV_URL);
-          if (res.ok) {
-            const rows = parseSimpleCsv(await res.text());
-            if (rows.length) {
-              const mapped = rows.map((r, idx) => ({
-                id: `sheet-notice-${idx}`,
-                category: (r.category || 'general').toLowerCase(),
-                badge: r.badge || 'सूचना',
-                title: r.title || 'विद्यालय सूचना',
-                date: r.date || '2026',
-                body: r.body || '',
-                actionUrl: r.actionUrl || '',
-                actionLabel: r.actionLabel || 'खोलें'
-              }));
-              noticesData = [...mapped, ...noticesData];
-              localStorage.setItem('svn_cached_notices', JSON.stringify(noticesData));
-              renderNoticesGrid();
-              const lbl = document.getElementById('notice-sync-label');
-              if (lbl) lbl.textContent = 'लाइव गूगल शीट से जुड़ा हुआ है ✓';
-            }
-          }
-        }
-
-        if (GOOGLE_SHEETS_CONFIG.RESULTS_CSV_URL) {
-          const res = await fetch(GOOGLE_SHEETS_CONFIG.RESULTS_CSV_URL);
-          if (res.ok) {
-            const rows = parseSimpleCsv(await res.text());
-            if (rows.length) {
-              const mappedRes = rows.map(r => ({
-                nameHindi: r.nameHindi || '',
-                nameEnglish: (r.nameEnglish || '').toUpperCase(),
-                verificationCode: String(r.verificationCode || r.last4Aadhaar || '').slice(-4),
-                rollNo: r.rollNo || '--',
-                classNameHindi: r.classNameHindi || '',
-                fatherNameHindi: r.fatherNameHindi || '',
-                dob: r.dob || '--',
-                eskId: r.eskId || '--',
-                penNumber: r.penNumber || '--',
-                marks: {
-                  hindi: Number(r.hindi || 0),
-                  maths: Number(r.maths || 0),
-                  science: Number(r.science || 0),
-                  social_science: Number(r.social_science || 0),
-                  sanskrit: Number(r.sanskrit || 0),
-                  english: Number(r.english || 0)
-                }
-              }));
-              studentResultsData = [...mappedRes, ...studentResultsData];
-              localStorage.setItem('svn_cached_results', JSON.stringify(studentResultsData));
-            }
-          }
-        }
-      } catch (err) {
-        console.warn('ऑफ़लाइन / अंतर्निहित डेटा का उपयोग किया जा रहा है:', err);
-      }
-    }
-
     function initOfflinePwa() {
       try {
         const manifest = {
@@ -2603,8 +2543,7 @@
         return (b.sheetOrder || 0) - (a.sheetOrder || 0);
       });
     }
-
-    function fetchSheetViaJsonp(gid) {
+    function fetchSheetViaJsonp(gid, sheetName = '') {
       return new Promise((resolve, reject) => {
         const cbName = `gvizNoticeCb_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
         const script = document.createElement('script');
@@ -2612,7 +2551,7 @@
           delete window[cbName];
           script.remove();
           reject(new Error('JSONP timeout'));
-        }, 8000);
+        }, 9000);
 
         window[cbName] = function (resp) {
           clearTimeout(timer);
@@ -2634,7 +2573,8 @@
           resolve(rows);
         };
 
-        script.src = `https://docs.google.com/spreadsheets/d/${SCHOOL_SHEET_ID}/gviz/tq?gid=${gid}&tqx=out:json;responseHandler:${cbName}`;
+        const sheetParam = sheetName ? `&sheet=${encodeURIComponent(sheetName)}` : '';
+        script.src = `https://docs.google.com/spreadsheets/d/${SCHOOL_SHEET_ID}/gviz/tq?gid=${gid}${sheetParam}&headers=1&tqx=out:json;responseHandler:${cbName}`;
         script.onerror = () => {
           clearTimeout(timer);
           delete window[cbName];
@@ -3082,36 +3022,52 @@
     let currentMatchedApaarId = "";
     let cachedVisitorIpInfo = { ip: "पता लगाया जा रहा है...", location: "Patna, Bihar (India)" };
 
+    // पूर्ण RFC-4180 मल्टी-लाइन CSV पार्सर (सेल के अंदर नई पंक्तियों \n को सही ढंग से संभालता है)
     function parseSimpleCsv(csvText) {
-      const lines = csvText.replace(/\r/g, '').split('\n').filter(l => l.trim());
-      if (lines.length < 1) return [];
-      const parseLine = line => {
-        const out = [];
-        let cur = '';
-        let inQuotes = false;
-        for (let i = 0; i < line.length; i++) {
-          const ch = line[i];
-          if (ch === '"') {
-            if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
-            else { inQuotes = !inQuotes; }
-          } else if (ch === ',' && !inQuotes) {
-            out.push(cur.trim());
-            cur = '';
+      if (!csvText) return [];
+      const cleanText = csvText.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+      const allRows = [];
+      let currentRow = [];
+      let curVal = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const ch = cleanText[i];
+        if (ch === '"') {
+          if (inQuotes && cleanText[i + 1] === '"') {
+            curVal += '"';
+            i++;
           } else {
-            cur += ch;
+            inQuotes = !inQuotes;
           }
+        } else if (ch === ',' && !inQuotes) {
+          currentRow.push(curVal.trim());
+          curVal = '';
+        } else if (ch === '\n' && !inQuotes) {
+          currentRow.push(curVal.trim());
+          if (currentRow.some(cell => cell !== '')) {
+            allRows.push(currentRow);
+          }
+          currentRow = [];
+          curVal = '';
+        } else {
+          curVal += ch;
         }
-        out.push(cur.trim());
-        return out;
-      };
-      const headers = parseLine(lines[0]);
-      if (lines.length === 1) return [];
-      return lines.slice(1).map(line => {
-        const vals = parseLine(line);
+      }
+      if (curVal !== '' || currentRow.length > 0) {
+        currentRow.push(curVal.trim());
+        if (currentRow.some(cell => cell !== '')) {
+          allRows.push(currentRow);
+        }
+      }
+
+      if (allRows.length < 2) return [];
+      const headers = allRows[0];
+      return allRows.slice(1).map(vals => {
         const obj = {};
-        headers.forEach((h, i) => {
-          const key = h || `Column_${i + 1}`;
-          obj[key] = vals[i] || '';
+        headers.forEach((h, idx) => {
+          const key = (h || `Column_${idx + 1}`).trim();
+          obj[key] = vals[idx] || '';
         });
         return obj;
       });
@@ -3369,7 +3325,8 @@
 
     async function syncLiveNoticesFromSheet(isManual = false) {
       const lbl = document.getElementById('notice-sync-label');
-      if (lbl && isManual) lbl.textContent = 'गूगल शीट से ताज़ा सूचनाएं लोड हो रही हैं...';
+      if (lbl) lbl.textContent = 'Google Sheet (notice) से ताज़ा सूचनाएं लोड हो रही हैं...';
+
       try {
         let rows = [];
         try {
@@ -3379,68 +3336,82 @@
           );
           rows = parseSimpleCsv(csvText);
         } catch (csvErr) {
-          rows = await fetchSheetViaJsonp('204845978');
+          rows = await fetchSheetViaJsonp('204845978', 'notice');
         }
 
         if (rows && rows.length > 0) {
+          // यदि पहली पंक्ति स्वयं हेडर ("date", "General", "Exam", "Urgent") है तो उसे हेडर मानें
+          const firstRowVals = Object.values(rows[0]).map(v => String(v || '').trim().toLowerCase());
+          const isFirstRowHeader = firstRowVals.includes('date') && (firstRowVals.includes('general') || firstRowVals.includes('exam') || firstRowVals.includes('urgent'));
+          if (isFirstRowHeader) {
+            const customHeaders = Object.values(rows[0]).map((v, i) => String(v || `Column_${i + 1}`).trim());
+            rows = rows.slice(1).map(r => {
+              const vals = Object.values(r);
+              const mapped = {};
+              customHeaders.forEach((h, i) => { mapped[h] = vals[i] || ''; });
+              return mapped;
+            });
+          }
+
           const parsedNotices = [];
           rows.forEach((r, idx) => {
-            // कॉलम नामों को केस-इनसेंसिटिव रूप से पहचानें (date, General, Exam, Urgent)
+            const keys = Object.keys(r);
             const getCol = target => {
-              const foundKey = Object.keys(r).find(k => k.trim().toLowerCase().includes(target.toLowerCase()));
+              const foundKey = keys.find(k => k.trim().toLowerCase().includes(target.toLowerCase()));
               return foundKey ? String(r[foundKey] || '').trim() : '';
             };
 
-            const rowDate = getCol('date') || getCol('दिनांक') || '2026';
+            const rowDate = getCol('date') || getCol('दिनांक') || (keys[0] ? String(r[keys[0]] || '').trim() : '') || '2026';
             const generalText = getCol('general');
             const examText = getCol('exam');
             const urgentText = getCol('urgent');
 
-            // यदि शीट में (date, General, Exam, Urgent) कॉलम प्रारूप है:
+            // 1. यदि शीट में (date, General, Exam, Urgent) कॉलम प्रारूप है:
             if (generalText || examText || urgentText) {
               if (urgentText) {
-                const lines = urgentText.split('\n');
+                const lines = urgentText.split('\n').map(s => s.trim()).filter(Boolean);
                 parsedNotices.push({
                   id: `n-urg-${idx + 1}`,
                   sheetOrder: idx + 1,
                   category: 'urgent',
                   badge: 'आवश्यक',
-                  title: lines[0].slice(0, 95),
+                  title: (lines[0] || 'आवश्यक सूचना').slice(0, 100),
                   date: rowDate,
                   body: urgentText
                 });
               }
               if (examText) {
-                const lines = examText.split('\n');
+                const lines = examText.split('\n').map(s => s.trim()).filter(Boolean);
                 parsedNotices.push({
                   id: `n-exm-${idx + 1}`,
                   sheetOrder: idx + 1,
                   category: 'exam',
                   badge: 'परीक्षा',
-                  title: lines[0].slice(0, 95),
+                  title: (lines[0] || 'परीक्षा सूचना').slice(0, 100),
                   date: rowDate,
                   body: examText
                 });
               }
               if (generalText) {
-                const lines = generalText.split('\n');
+                const lines = generalText.split('\n').map(s => s.trim()).filter(Boolean);
                 parsedNotices.push({
                   id: `n-gen-${idx + 1}`,
                   sheetOrder: idx + 1,
                   category: 'general',
                   badge: 'सामान्य',
-                  title: lines[0].slice(0, 95),
+                  title: (lines[0] || 'सामान्य सूचना').slice(0, 100),
                   date: rowDate,
                   body: generalText
                 });
               }
             } else {
-              // वैकल्पिक पंक्ति प्रारूप: (date, category, title, body)
-              const rawCat = (getCol('category') || getCol('type') || 'general').toLowerCase();
+              // 2. वैकल्पिक पंक्ति प्रारूप: (date, category, title, body) या क्रमशः कॉलम A, B, C, D
+              const rawCat = (getCol('category') || getCol('type') || getCol('श्रेणी') || (keys[1] ? String(r[keys[1]] || '') : 'general')).toLowerCase();
               const cat = rawCat.includes('urgent') || rawCat.includes('आवश्यक') ? 'urgent'
                 : rawCat.includes('exam') || rawCat.includes('परीक्षा') ? 'exam' : 'general';
-              const bodyVal = getCol('body') || getCol('notice') || getCol('description') || getCol('विवरण');
-              const titleVal = getCol('title') || getCol('subject') || (bodyVal ? bodyVal.split('\n')[0].slice(0, 95) : '');
+              const bodyVal = getCol('body') || getCol('notice') || getCol('description') || getCol('विवरण') || (keys[3] ? String(r[keys[3]] || '').trim() : '') || (keys[2] ? String(r[keys[2]] || '').trim() : '');
+              const titleVal = getCol('title') || getCol('subject') || getCol('शीर्षक') || (keys[2] && keys[3] ? String(r[keys[2]] || '').trim() : '') || (bodyVal ? bodyVal.split('\n')[0].slice(0, 100) : '');
+
               if (titleVal || bodyVal) {
                 parsedNotices.push({
                   id: `n-row-${idx + 1}`,
@@ -3449,7 +3420,7 @@
                   badge: cat === 'urgent' ? 'आवश्यक' : cat === 'exam' ? 'परीक्षा' : 'सामान्य',
                   title: titleVal || 'विद्यालय सूचना',
                   date: rowDate,
-                  body: bodyVal
+                  body: bodyVal || titleVal
                 });
               }
             }
@@ -3460,11 +3431,18 @@
             localStorage.setItem('svn_cached_notices', JSON.stringify(noticesData));
             if (lbl) lbl.textContent = `लाइव Google Sheet (notice) जुड़ा हुआ है (${noticesData.length} सूचनाएं) ✓`;
           } else if (lbl) {
-            lbl.textContent = 'Google Sheet जुड़ी हुई है (कोई पंक्ति नहीं मिली)';
+            lbl.textContent = 'Google Sheet जुड़ी हुई है (कोई सूचना पंक्ति नहीं मिली)';
           }
         }
       } catch (err) {
         if (lbl) lbl.textContent = 'अंतर्निहित / कैश्ड सूचना पट्ट सक्रिय';
+        if (isManual) {
+          const emptyMsg = document.getElementById('noticeEmptyMsg');
+          if (emptyMsg && noticesData.length === 0) {
+            emptyMsg.textContent = 'Google Sheet (notice) लोड नहीं हो सकी। कृपया सुनिश्चित करें कि शीट "Anyone with the link can view" पर सेट है।';
+            emptyMsg.classList.remove('hidden');
+          }
+        }
       }
 
       const hashParts = window.location.hash.split('?n=');
