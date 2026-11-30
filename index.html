@@ -1190,16 +1190,12 @@
       <!-- नियंत्रण एवं लाइव स्थिति -->
       <div class="t-surface border rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <span class="text-xs font-extrabold text-saffron-500">आधिकारिक बुलेटिन (Google Sheet: notice टैब • gid=204845978)</span>
+          <span class="text-xs font-extrabold text-saffron-500">आधिकारिक बुलेटिन</span>
           <h2 class="text-2xl sm:text-3xl font-black mt-1">विद्यालय सूचना पट्ट</h2>
           <p class="t-text-sec text-xs sm:text-sm mt-1 font-medium">नवीनतम सूचनाएं सबसे ऊपर (तिथि-क्रम अनुसार) • श्रेणी के अनुसार छांटें, खोजें या WhatsApp पर साझा करें।</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <div id="notice-sheet-badge" class="t-subtle border px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2">
-            <i class="ph ph-table text-emerald-500 text-base"></i>
-            <span id="notice-sync-label">गूगल शीट (notice) से सिंक हो रहा है...</span>
-          </div>
-          <button type="button" onclick="syncLiveNoticesFromSheet(true)" class="px-3.5 py-2 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white text-xs font-extrabold flex items-center gap-1.5 shadow transition">
+          <button type="button" onclick="syncLiveNoticesFromSheet(true)" class="px-4 py-2.5 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white text-xs font-extrabold flex items-center gap-1.5 shadow transition">
             <i class="ph ph-arrows-clockwise"></i> रीफ्रेश करें
           </button>
         </div>
